@@ -1,0 +1,3 @@
+Command: node tools/crypto-check.mjs
+Exit code: 2
+CRYPTO CHECK BLOCKED OR FAILED: Cannot find package 'snarkjs' imported from /workspace/scratch/d060f1b7c565/tiliplex_groth16_lab/src/crypto.mjs

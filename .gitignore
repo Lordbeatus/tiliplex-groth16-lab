@@ -1,0 +1,13 @@
+node_modules/
+.build/
+fixtures/
+vendor/
+results/node-run.json
+results/fixture-generation.json
+*.key
+*.pem
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

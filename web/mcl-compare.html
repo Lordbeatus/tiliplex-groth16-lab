@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiliplex execution comparison v7</title>
+<style>body{font:17px system-ui;background:#102c32;color:#e7f2ef;max-width:850px;margin:24px auto;padding:20px;line-height:1.5}button{font:inherit;padding:12px;margin:8px 8px 8px 0;border:0;border-radius:6px}label{display:block;margin:20px 0}small{color:#b8cec9}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px;border-bottom:1px solid #43646b}.scroll{overflow:auto}pre{white-space:pre-wrap}a{color:#a8e9da}#verdict{font-weight:650}button:disabled{opacity:.5}</style>
+<h1>Execution comparison · v7</h1>
+<p>Does the same verifier stay faster on the page’s main thread? This compares the unchanged v6 verifier in both locations. Fixed-base tables and every proof check remain enabled.</p>
+<p><strong>Two minutes, or four if a location reaches 6 ms:</strong> worker → page → worker, 30 seconds each. A promising result gets a separate 120-second confirmation. The old fixed-base reference runs last for 30 seconds.</p>
+<p>The page may feel less responsive during main-thread verification. Keep it visible and let the test finish.</p>
+<label><input id="phone" type="checkbox"> I am running this on my phone, with Low Power Mode off.</label>
+<button id="start">Run phone test</button><button id="stop" disabled>Stop</button><button id="save" disabled>Export result</button>
+<pre id="status" role="status" aria-live="polite">Ready. Preparation is additional to the timed runs.</pre><p id="verdict"></p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Mean</th><th>p95</th><th>Deadline misses</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="windows"></p><p id="blocking"></p>
+<p><small>All runs use binary packets and 40 checks/second. Only a complete 4,800-proof confirmation can pass: mean ≤6 ms, each of its four 30-second means ≤6 ms, and no missed 25 ms deadline. Short screens cannot pass the target. This does not measure CPU time, battery use or production transaction throughput.</small></p>
+<p><small><a href="./mcl-compare-v6.html?v=6">Previous v6 test</a> · <a href="./mcl-compare-v5.html?v=5">Previous MCL comparison</a></small></p>
+<script type="module">
+import {runPlacementSuite} from './mcl-src/placement-suite.mjs?v=7';
+import {MainThreadVerifier} from './mcl-src/placement-main.mjs?v=7';
+const $=id=>document.getElementById(id);let active=false,controller,report;
+const names={'worker-before':'Same v6 · worker before','page-screen':'Same v6 · page','worker-after':'Same v6 · worker after',confirmation:'120-second confirmation','existing-fixed-reference':'Old fixed-base reference'};
+function render(runs){
+ $('rows').replaceChildren();
+ for(const r of runs){
+  const tr=document.createElement('tr');for(const value of [names[r.mode]+(r.mode==='confirmation'?' · '+r.location:''),(r.metrics.meanMs?.toFixed(3)??'—')+' ms',(r.metrics.p95Ms?.toFixed(3)??'—')+' ms',r.metrics.deadlineMisses]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('rows').append(tr);
+  if(r.mode==='confirmation')$('windows').textContent='Confirmation, each 30 seconds: '+r.windows30s.map(w=>w.meanMs.toFixed(3)+' ms').join(' · ');
+  if(r.location==='page'&&r.pageBlocking?.sampledSynchronousMathMs?.maxMs!=null)$('blocking').textContent='Longest sampled uninterrupted math on the page: '+r.pageBlocking.sampledSynchronousMathMs.maxMs.toFixed(2)+' ms. This is not a complete UI responsiveness measurement.';
+ }
+}
+function finishMetadata(r){return {...r,environment:{userAgent:navigator.userAgent,hardwareConcurrency:navigator.hardwareConcurrency,secureContext:isSecureContext,crossOriginIsolated},lowPowerMode:'off-user-reported',finishedAt:new Date().toISOString()};}
+$('start').onclick=async()=>{
+ if(!$('phone').checked){$('status').textContent='Confirm the phone and Low Power Mode setting first.';return;}
+ active=true;report=null;controller=new AbortController();$('start').disabled=true;$('stop').disabled=false;$('save').disabled=true;$('verdict').textContent='';$('windows').textContent='';$('blocking').textContent='';render([]);
+ let worker,page;
+ try{
+  worker=new Worker('./placement-worker.js?v=7');page=new MainThreadVerifier();
+  report=finishMetadata(await runPlacementSuite({worker,page,signal:controller.signal,phoneConfirmed:true,progress:d=>{if(d.runs)render(d.runs);$('status').textContent=d.message??(names[d.mode]+' · '+d.metrics.completed+' proofs · '+d.metrics.meanMs.toFixed(3)+' ms mean');}}));
+  $('verdict').textContent=report.goal.passed?'Passed the 6 ms timing target in the independent 120-second phone run.':report.selected?'The phone has not met the sustained 6 ms target.':'Both locations missed 6 ms in screening. The long confirmation was skipped.';
+  $('status').textContent='Finished. Export the result for analysis.';
+ }catch(e){report=e.partialReport?finishMetadata(e.partialReport):null;$('status').textContent=String(e.message??e);$('verdict').textContent='No qualifying result.';}
+ finally{worker?.terminate();page?.terminate();active=false;$('start').disabled=false;$('stop').disabled=true;$('save').disabled=!report;}
+};
+$('stop').onclick=()=>controller?.abort();document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)controller.abort();});
+$('save').onclick=()=>{if(!report)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.href=url;a.download='tiliplex-placement-v7-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></html>

@@ -1,0 +1,36 @@
+{
+  "wires": 25377714,
+  "publicSignals": 2,
+  "privateInputs": 6949,
+  "constraints": 25589575,
+  "constraintSha256": "82ec533ab1752d3cf00e1c8044203982be75858b9d572e8be4a08c28c337ec91",
+  "failed": [],
+  "authenticationJobs": 18,
+  "authenticationConstrained": true,
+  "profile": "tiliplex.native-transition-profile.v1",
+  "authors": 4,
+  "scope": "Actual generated arithmetic relation and witness; Groth16 setup/proof generation are separate gates",
+  "schema": "tiliplex.native-r1cs-build.v1",
+  "sourceSha256": "cf863819441a69602513e5c294fae4b0683d4ec47b97254754907f944e412c64",
+  "configurationDigest": "17fda1fae41af66fad4ac252a80cab49a9e29e6902997bfd949277fa2d58f9cb",
+  "programId": "cf863819441a69602513e5c294fae4b0683d4ec47b97254754907f944e412c64",
+  "r1csSha256": "cd64c514f1b297fd64781e6fc7e4134b73c0e242160605de4d62a33a56fa87cd",
+  "witnessSha256": "17cd9d9b3f87a2d145a1d64ad6f0b783dd70bea60408d13b124ee8c852c1af74",
+  "requiredPower": 25,
+  "headerHex": "544c504a3030303117fda1fae41af66fad4ac252a80cab49a9e29e6902997bfd949277fa2d58f9cbcf863819441a69602513e5c294fae4b0683d4ec47b97254754907f944e412c6402c1178c89f81e301ecc45ba2528faeaaa0a9b7fb18c3f52b1e2cf8605ffb49627d23f7711d85fde1bcb0c63f81c10df993da7f2d252961e364bc8294c2b974c315e6fa68f79f3b0ef9f2cee5287d1d503aac6dec9d73076d909f79e5ef3c48275e8dd03968fedff996f8811052398c551e15cb719f9ae6d7c15cd77b6804d01d7000000000000000200000000000000030000000000000001f98bb96c2ed039ffb39cc74f1219bb76ccce3790c01ec7a1b30e9a904b7abaca1ec488e32c27fadfae5dff3bb67a740948c193371ae02956c51f265fbb1e72ec55f42b38a818f9a8ac229708e3908eb0555e1f544cad6c56a9afc9f5de1264b2f98bb96c2ed039ffb39cc74f1219bb76ccce3790c01ec7a1b30e9a904b7abaca11bd4b22847cbbb91a3d7026a174b7e53f7900434a561c0afe91a29d3ebdb401555e97ffb32cb491fae53d7d98719fee789ab5d88542b87b5d68195ad22383d400000000000000000000000000000001dd7a9532913a70b343b67c558a6dc9bcef249e9345d3d19a9637241af5bae6941ec488e32c27fadfae5dff3bb67a740948c193371ae02956c51f265fbb1e72ec5e6fa68f79f3b0ef9f2cee5287d1d503aac6dec9d73076d909f79e5ef3c482750000000000000002abd3c144f98b64281de2af0b1f1032c98d4bb8970d50cb01d413c5827babe36b9f0f172a05e048c16bd437854ac4c3cd8628152bd1e02014ff20e7127b4d049543a0343c4b15dabe86945f98ca2a85e068d62830f29520266e58a02b6c40e43d",
+  "serialized": {
+    "wires": 25377714,
+    "publicOutputs": 2,
+    "publicInputs": 0,
+    "privateInputs": 0,
+    "constraints": 25589575,
+    "checked": 25589575,
+    "failed": [],
+    "publicValues": [
+      "99487475432143568080607226951722006674",
+      "202529462368386755468174024061275104347"
+    ],
+    "scope": "Independent evaluation of serialized arithmetic constraints; not a Groth16 pairing/proof check"
+  },
+  "recordedAt": "2026-11-25T04:19:00.021Z"
+}

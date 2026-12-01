@@ -1,0 +1,52 @@
+{
+  "sourceFile": "tiliplex-groth16-2026-11-24T22-54-03-541Z.json",
+  "sourceLibraryFileId": "libfile_6da0d3df34988191b13d03172b3f75f8",
+  "config": {
+    "backend": "three-term",
+    "targetRate": 40,
+    "durationSeconds": 300,
+    "publicInputCount": 2
+  },
+  "completion": {
+    "completed": true,
+    "invalidatedByVisibility": false,
+    "stopReason": null,
+    "error": null
+  },
+  "labVersion": "0.4.6",
+  "circuitId": "tiliplex.lab.header-sha256-64.v2",
+  "backend": "prepared-vk-three-term-v2-default-snarkjs-0.7.6-noble-1.9.7",
+  "metrics": {
+    "meanMs": 11.154901666666536,
+    "p50Ms": 11.079999999987194,
+    "p95Ms": 12.21999999997206,
+    "p99Ms": 13.10000000000582,
+    "maxMs": 16.539999999979045,
+    "completed": 12000,
+    "offered": 12000,
+    "elapsedSeconds": 300.00226000000004,
+    "achievedRate": 39.999698668936695,
+    "backlog": 0,
+    "maxBacklog": 1,
+    "deadlineMisses": 0,
+    "verificationElapsedMs": 133858.81999999844
+  },
+  "fixtureSha256": "b2a251a20df6886b197ed3600a57f247b6a0d42e6061455d335f4f858b3d14ba",
+  "bundleSha256": "6b9d628e9f1f257be9e6164948ede25ec18929b4dccf0c54a254b397955b6d72",
+  "stageDiagnosticMeans": {
+    "decodeMs": 0.0049999999999954525,
+    "headerBindingMs": 0.05249999999989541,
+    "subgroupChecksMs": 1.435000000000116,
+    "wasmEncodingMs": 0.03499999999999659,
+    "publicInputMsmMs": 2.6225000000000023,
+    "pairingMs": 6.328749999999985
+  },
+  "correctnessChecks": 45,
+  "correctnessPassed": true,
+  "differential": {
+    "checked": 50,
+    "passed": 50,
+    "scope": "Finite reference agreement plus expected rejection; not a soundness proof"
+  },
+  "scope": "Measured finite-fixture phone verifier service and functional checks. Not blockchain TPS or full-validator qualification."
+}

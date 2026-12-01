@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiliplex sustained verifier v5</title>
+<style>body{font:17px system-ui;background:#102c32;color:#e7f2ef;max-width:850px;margin:32px auto;padding:20px;line-height:1.5}button{font:inherit;padding:12px;margin:8px 8px 8px 0}label{display:block;margin:20px 0}small{color:#b8cec9}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #43646b}.scroll{overflow:auto}pre{white-space:pre-wrap}</style>
+<h1>Sustained verifier v5</h1>
+<p>Tests whether message-driven delivery helps MCL retain its fast execution state. The existing fixed-base verifier remains the control. Every paced run performs 40 checks/second for 30 seconds.</p>
+<p>Ten automatic runs, about six minutes: fixed-base, MCL timer, MCL messages, MCL binary messages, paired binary messages, then the reverse order. Paired mode delivers two independent proofs together every 50 ms. It changes the arrival model; it is not a joint proof.</p>
+<label><input id="power" type="checkbox"> Low Power Mode is off</label>
+<button id="start">Run comparison</button><button id="stop" disabled>Stop</button><button id="save" disabled>Export comparison</button>
+<pre id="status">Ready. Keep this page visible.</pre>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Verification mean</th><th>Latency p95*</th><th>Deadline misses</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><small>*Message runs include arrival-to-result delivery latency; timer controls measure arrival-to-worker-completion. Single arrivals have a 25 ms deadline, paired arrivals 50 ms. The export also reports a common 50 ms latency threshold for message modes. Separate back-to-back probes are excluded from paced results. CPU time, energy and network performance are not measured.</small></p>
+<script type="module">
+import {runSustainSuite} from './mcl-src/sustain-suite.mjs?v=5';
+const $=id=>document.getElementById(id);let active=false,controller,report;
+const render=runs=>{$('rows').replaceChildren();for(const r of runs){const tr=document.createElement('tr');for(const value of [r.mode,r.metrics.meanMs?.toFixed(2)+' ms',r.latency?.arrivalToResult?.p95Ms?.toFixed(2)+' ms',String(r.metrics.deadlineMisses),r.status]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('rows').append(tr);}};
+$('start').onclick=async()=>{
+ if(!$('power').checked){$('status').textContent='Confirm Low Power Mode is off.';return;}
+ active=true;report=null;controller=new AbortController();$('start').disabled=true;$('stop').disabled=false;$('save').disabled=true;render([]);
+ const environment={userAgent:navigator.userAgent,hardwareConcurrency:navigator.hardwareConcurrency,secureContext:isSecureContext,crossOriginIsolated};
+ try{
+  report={...await runSustainSuite({worker:new Worker('./mcl-sustain-worker.js?v=5'),signal:controller.signal,progress:d=>{if(d.runs)render(d.runs);$('status').textContent=d.message+(d.metrics?' · '+d.metrics.meanMs.toFixed(2)+' ms':'');}}),environment,lowPowerMode:'off-user-reported',finishedAt:new Date().toISOString()};
+  $('status').textContent='Finished tests. Export the comparison.';$('save').disabled=false;
+ }catch(e){report=null;$('status').textContent=String(e.message??e);}
+ finally{active=false;$('start').disabled=false;$('stop').disabled=true;}
+};
+$('stop').onclick=()=>controller?.abort();document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)controller.abort();});
+$('save').onclick=()=>{if(!report)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.href=url;a.download='tiliplex-mcl-sustain-v5-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></html>

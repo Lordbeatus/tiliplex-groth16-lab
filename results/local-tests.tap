@@ -1,0 +1,634 @@
+TAP version 13
+# Subtest: genesis and zero-cap transitions authenticate without opening the state
+ok 1 - genesis and zero-cap transitions authenticate without opening the state
+  ---
+  duration_ms: 25.672265
+  type: 'test'
+  ...
+# Subtest: strict cutoff and ID tie-break give the exact complete prefix
+ok 2 - strict cutoff and ID tie-break give the exact complete prefix
+  ---
+  duration_ms: 4.823583
+  type: 'test'
+  ...
+# Subtest: newly imported earlier records are selected before older pending records
+ok 3 - newly imported earlier records are selected before older pending records
+  ---
+  duration_ms: 5.917891
+  type: 'test'
+  ...
+# Subtest: duplicate identifier cannot be inserted at a different timestamp
+ok 4 - duplicate identifier cannot be inserted at a different timestamp
+  ---
+  duration_ms: 1.384505
+  type: 'test'
+  ...
+# Subtest: omitted, reordered, altered, and additional selected records are rejected
+ok 5 - omitted, reordered, altered, and additional selected records are rejected
+  ---
+  duration_ms: 4.899658
+  type: 'test'
+  ...
+# Subtest: a valid root alone cannot hide an earlier ready node behind a pruned witness
+ok 6 - a valid root alone cannot hide an earlier ready node behind a pruned witness
+  ---
+  duration_ms: 19.801355
+  type: 'test'
+  ...
+# Subtest: authenticated frontier rejects forged range, count, height, and hash
+ok 7 - authenticated frontier rejects forged range, count, height, and hash
+  ---
+  duration_ms: 25.365233
+  type: 'test'
+  ...
+# Subtest: caller-bound context, additions, cutoff, limit and predecessor prevent substitution
+ok 8 - caller-bound context, additions, cutoff, limit and predecessor prevent substitution
+  ---
+  duration_ms: 1.588141
+  type: 'test'
+  ...
+# Subtest: integer bounds, canonical hex and unexpected witness fields are rejected
+ok 9 - integer bounds, canonical hex and unexpected witness fields are rejected
+  ---
+  duration_ms: 1.139727
+  type: 'test'
+  ...
+# Subtest: deterministic differential trials cover rotations, deletions, cutoff and import
+ok 10 - deterministic differential trials cover rotations, deletions, cutoff and import
+  ---
+  duration_ms: 953.447086
+  type: 'test'
+  ...
+# Subtest: sparse witness remains smaller than a full 1024-entry state for one consumption
+ok 11 - sparse witness remains smaller than a full 1024-entry state for one consumption
+  ---
+  duration_ms: 225.080917
+  type: 'test'
+  ...
+# Subtest: complete drain and later reinsertion are pending-index operations only
+ok 12 - complete drain and later reinsertion are pending-index operations only
+  ---
+  duration_ms: 0.785022
+  type: 'test'
+  ...
+# Subtest: binary round trips every supported count and retains affine component order
+ok 13 - binary round trips every supported count and retains affine component order
+  ---
+  duration_ms: 7.080551
+  type: 'test'
+  ...
+# Subtest: binary rejects every framing field mutation, wrong counts and trailing/truncated bytes
+ok 14 - binary rejects every framing field mutation, wrong counts and trailing/truncated bytes
+  ---
+  duration_ms: 3.81186
+  type: 'test'
+  ...
+# Subtest: binary integer ranges are checked without modular reduction
+ok 15 - binary integer ranges are checked without modular reduction
+  ---
+  duration_ms: 0.947257
+  type: 'test'
+  ...
+# Subtest: binary complete-header binding rejects changes to either limb or the complete header
+ok 16 - binary complete-header binding rejects changes to either limb or the complete header
+  ---
+  duration_ms: 11.138041
+  type: 'test'
+  ...
+# Subtest: binary fixture views share one buffer and retain exact key and packet meanings
+ok 17 - binary fixture views share one buffer and retain exact key and packet meanings
+  ---
+  duration_ms: 3.59944
+  type: 'test'
+  ...
+# Subtest: 0.4.5 preflight hashes resume without invoking the compiler
+ok 18 - 0.4.5 preflight hashes resume without invoking the compiler
+  ---
+  duration_ms: 26.530618
+  type: 'test'
+  ...
+# Subtest: an interrupted second compile triggers one fresh build without overwriting old artifacts
+ok 19 - an interrupted second compile triggers one fresh build without overwriting old artifacts
+  ---
+  duration_ms: 8.483755
+  type: 'test'
+  ...
+# Subtest: source-bound cache rejects changed sources; legacy reuse requires explicit migration
+ok 20 - source-bound cache rejects changed sources; legacy reuse requires explicit migration
+  ---
+  duration_ms: 8.086005
+  type: 'test'
+  ...
+# Subtest: staged source fingerprint is independent of file listing order and changes with included code
+ok 21 - staged source fingerprint is independent of file listing order and changes with included code
+  ---
+  duration_ms: 8.672609
+  type: 'test'
+  ...
+# Subtest: native digest fields match the known 64-zero-byte SHA-256 vector
+ok 22 - native digest fields match the known 64-zero-byte SHA-256 vector
+  ---
+  duration_ms: 2.124619
+  type: 'test'
+  ...
+# Subtest: word-reversed SHA outputs are rejected before any proof is made
+ok 23 - word-reversed SHA outputs are rejected before any proof is made
+  ---
+  duration_ms: 2.06509
+  type: 'test'
+  ...
+# Subtest: preflight rejects a wrong compiled output without advancing to another vector
+ok 24 - preflight rejects a wrong compiled output without advancing to another vector
+  ---
+  duration_ms: 7.950552
+  type: 'test'
+  ...
+# Subtest: scalar boundary accepts exactly canonical nonnegative field elements
+ok 25 - scalar boundary accepts exactly canonical nonnegative field elements
+  ---
+  duration_ms: 1.544616
+  type: 'test'
+  ...
+# Subtest: points require finite affine shape and canonical coordinate ranges
+ok 26 - points require finite affine shape and canonical coordinate ranges
+  ---
+  duration_ms: 1.09638
+  type: 'test'
+  ...
+# Subtest: packet shape, public count, curve and size are checked
+ok 27 - packet shape, public count, curve and size are checked
+  ---
+  duration_ms: 0.662838
+  type: 'test'
+  ...
+# Subtest: deadline waiter uses one timer and abort wakes it without polling
+ok 28 - deadline waiter uses one timer and abort wakes it without polling
+  ---
+  duration_ms: 5.743859
+  type: 'test'
+  ...
+# Subtest: proof packet ownership is transferred and sender cannot retain a mutable byte alias
+ok 29 - proof packet ownership is transferred and sender cannot retain a mutable byte alias
+  ---
+  duration_ms: 1.249451
+  type: 'test'
+  ...
+# Subtest: test reference point is on BLS12-381 and has prime subgroup order
+ok 30 - test reference point is on BLS12-381 and has prime subgroup order
+  ---
+  duration_ms: 39.796333
+  type: 'test'
+  ...
+# Subtest: positional tables match independent double/add at 128-bit boundaries on actual G1 points
+ok 31 - positional tables match independent double/add at 128-bit boundaries on actual G1 points
+  ---
+  duration_ms: 169.537138
+  type: 'test'
+  ...
+# Subtest: full scalar-field tables cover high bits, FR-1 and a zero accumulator
+ok 32 - full scalar-field tables cover high bits, FR-1 and a zero accumulator
+  ---
+  duration_ms: 149.951988
+  type: 'test'
+  ...
+# Subtest: affine seeds and nonunit projective seeds represent the same fixed base
+ok 33 - affine seeds and nonunit projective seeds represent the same fixed base
+  ---
+  duration_ms: 160.025035
+  type: 'test'
+  ...
+# Subtest: fixed-base range, count, identity, and memory bounds fail closed
+ok 34 - fixed-base range, count, identity, and memory bounds fail closed
+  ---
+  duration_ms: 82.826224
+  type: 'test'
+  ...
+# Subtest: stages nested ../ Circom includes into one compiler working directory
+ok 35 - stages nested ../ Circom includes into one compiler working directory
+  ---
+  duration_ms: 52.056373
+  type: 'test'
+  ...
+# Subtest: rejects a Circom include escaping the installed library
+ok 36 - rejects a Circom include escaping the installed library
+  ---
+  duration_ms: 11.205883
+  type: 'test'
+  ...
+# Subtest: the complete 64-byte header is SHA-256 hashed and split into two 128-bit fields
+ok 37 - the complete 64-byte header is SHA-256 hashed and split into two 128-bit fields
+  ---
+  duration_ms: 11.184551
+  type: 'test'
+  ...
+# Subtest: genuine native fixture imports complete chunks, orders one body and executes an older finalized body
+ok 38 - genuine native fixture imports complete chunks, orders one body and executes an older finalized body
+  ---
+  duration_ms: 647.018464
+  type: 'test'
+  ...
+# Subtest: new records cannot omit body/authorization, repeat an author identifier or edit installed pending priority
+ok 39 - new records cannot omit body/authorization, repeat an author identifier or edit installed pending priority
+  ---
+  duration_ms: 357.854219
+  type: 'test'
+  ...
+# Subtest: every first-attempt failure consumes its ticket and a repeat has the duplicate receipt
+ok 40 - every first-attempt failure consumes its ticket and a repeat has the duplicate receipt
+  ---
+  duration_ms: 88.314594
+  type: 'test'
+  ...
+# Subtest: EXEC rejects unfinalized bodies, missing prefix links and invalid client signatures
+ok 41 - EXEC rejects unfinalized bodies, missing prefix links and invalid client signatures
+  ---
+  duration_ms: 325.241624
+  type: 'test'
+  ...
+# Subtest: checkpoint credit is authenticated against an existing finalized parent prefix
+ok 42 - checkpoint credit is authenticated against an existing finalized parent prefix
+  ---
+  duration_ms: 442.359021
+  type: 'test'
+  ...
+# Subtest: native canonical header binds full digest limbs and the pinned program/configuration
+ok 43 - native canonical header binds full digest limbs and the pinned program/configuration
+  ---
+  duration_ms: 24.955537
+  type: 'test'
+  ...
+# Subtest: native binary kind is explicit and the complete 633-byte header shares its buffer
+ok 44 - native binary kind is explicit and the complete 633-byte header shares its buffer
+  ---
+  duration_ms: 5.653853
+  type: 'test'
+  ...
+# Subtest: SHA-256 and SHA-512 constraints agree with native hashing across padding boundaries
+ok 45 - SHA-256 and SHA-512 constraints agree with native hashing across padding boundaries
+  ---
+  duration_ms: 8003.026697
+  type: 'test'
+  ...
+# Subtest: native Ed25519 reference matches OpenSSL on valid and changed messages
+ok 46 - native Ed25519 reference matches OpenSSL on valid and changed messages
+  ---
+  duration_ms: 19.243136
+  type: 'test'
+  ...
+# Subtest: non-native field multiplication/addition carries constrain exact integer arithmetic
+ok 47 - non-native field multiplication/addition carries constrain exact integer arithmetic
+  ---
+  duration_ms: 103.41484
+  type: 'test'
+  ...
+# Subtest: actual serialized R1CS and WTNS evaluate correctly and reject a changed witness
+ok 48 - actual serialized R1CS and WTNS evaluate correctly and reject a changed witness
+  ---
+  duration_ms: 33.067927
+  type: 'test'
+  ...
+# Subtest: arrival count follows elapsed time, independent of worker progress
+ok 49 - arrival count follows elapsed time, independent of worker progress
+  ---
+  duration_ms: 1.892359
+  type: 'test'
+  ...
+# Subtest: supported config is narrow and canonical
+ok 50 - supported config is narrow and canonical
+  ---
+  duration_ms: 1.005244
+  type: 'test'
+  ...
+# Subtest: statistics use all completed samples and nearest-rank percentiles
+ok 51 - statistics use all completed samples and nearest-rank percentiles
+  ---
+  duration_ms: 0.341604
+  type: 'test'
+  ...
+# Subtest: fast workload retains requested rate without turning idle time into capacity
+ok 52 - fast workload retains requested rate without turning idle time into capacity
+  ---
+  duration_ms: 28.394666
+  type: 'test'
+  ...
+# Subtest: overload accumulates backlog rather than reducing the offered rate
+ok 53 - overload accumulates backlog rather than reducing the offered rate
+  ---
+  duration_ms: 9.384661
+  type: 'test'
+  ...
+# Subtest: a slow final proof cannot turn an overrun into a complete result
+ok 54 - a slow final proof cannot turn an overrun into a complete result
+  ---
+  duration_ms: 55.555051
+  type: 'test'
+  ...
+# Subtest: temporary slowdown can recover but missed deadlines remain recorded
+ok 55 - temporary slowdown can recover but missed deadlines remain recorded
+  ---
+  duration_ms: 33.832523
+  type: 'test'
+  ...
+# Subtest: explicit cancellation produces no qualified completion
+ok 56 - explicit cancellation produces no qualified completion
+  ---
+  duration_ms: 0.459582
+  type: 'test'
+  ...
+# Subtest: fixture rejection stops the load and is not counted as completed work
+ok 57 - fixture rejection stops the load and is not counted as completed work
+  ---
+  duration_ms: 0.862288
+  type: 'test'
+  ...
+# Subtest: a timer suspension is visible as backlog
+ok 58 - a timer suspension is visible as backlog
+  ---
+  duration_ms: 7.690951
+  type: 'test'
+  ...
+# Subtest: event-driven arrival scheduling retains deadlines and reduces timer requests
+ok 59 - event-driven arrival scheduling retains deadlines and reduces timer requests
+  ---
+  duration_ms: 33.319711
+  type: 'test'
+  ...
+# Subtest: 20/s is a workload choice and cannot activate joint proofs from lab fixtures
+ok 60 - 20/s is a workload choice and cannot activate joint proofs from lab fixtures
+  ---
+  duration_ms: 32.427637
+  type: 'test'
+  ...
+# Subtest: event-driven scheduling still reports overload and deadline misses
+ok 61 - event-driven scheduling still reports overload and deadline misses
+  ---
+  duration_ms: 4.29682
+  type: 'test'
+  ...
+# Subtest: native separate and joint workloads serve the same batch arrivals and deadlines
+ok 62 - native separate and joint workloads serve the same batch arrivals and deadlines
+  ---
+  duration_ms: 17.851591
+  type: 'test'
+  ...
+# Subtest: joint header round trips complete substatements and the unique null EXEC
+ok 63 - joint header round trips complete substatements and the unique null EXEC
+  ---
+  duration_ms: 8.647591
+  type: 'test'
+  ...
+# Subtest: joint public signals bind the domain, exact byte length and complete composite header
+ok 64 - joint public signals bind the domain, exact byte length and complete composite header
+  ---
+  duration_ms: 25.669352
+  type: 'test'
+  ...
+# Subtest: joint header rejects malformed flags, overflows, unbounded or hidden fields
+ok 65 - joint header rejects malformed flags, overflows, unbounded or hidden fields
+  ---
+  duration_ms: 45.705901
+  type: 'test'
+  ...
+# Subtest: newly proposed execution cannot be smuggled into an older EXEC window
+ok 66 - newly proposed execution cannot be smuggled into an older EXEC window
+  ---
+  duration_ms: 0.388375
+  type: 'test'
+  ...
+# Subtest: shared execution positions require equal roots while different positions retain independent roots
+ok 67 - shared execution positions require equal roots while different positions retain independent roots
+  ---
+  duration_ms: 9.813077
+  type: 'test'
+  ...
+# Subtest: missing or lab-scoped activation is refused by the joint receiver
+ok 68 - missing or lab-scoped activation is refused by the joint receiver
+  ---
+  duration_ms: 0.597129
+  type: 'test'
+  ...
+# Subtest: one joint call advances old local EXEC without increasing global credit or finalizing ORDER
+ok 69 - one joint call advances old local EXEC without increasing global credit or finalizing ORDER
+  ---
+  duration_ms: 7.728827
+  type: 'test'
+  ...
+# Subtest: wrong context, parent, credit and certificate failures cannot advance execution
+ok 70 - wrong context, parent, credit and certificate failures cannot advance execution
+  ---
+  duration_ms: 12.690498
+  type: 'test'
+  ...
+# Subtest: missing execution links and wrong input roots are rejected
+ok 71 - missing execution links and wrong input roots are rejected
+  ---
+  duration_ms: 6.087897
+  type: 'test'
+  ...
+# Subtest: old exact execution may be rechecked without rolling state backward
+ok 72 - old exact execution may be rechecked without rolling state backward
+  ---
+  duration_ms: 8.512878
+  type: 'test'
+  ...
+# Subtest: bounded replay record eviction rejects old unrecorded execution
+ok 73 - bounded replay record eviction rejects old unrecorded execution
+  ---
+  duration_ms: 3.700352
+  type: 'test'
+  ...
+# Subtest: valid EXEC is retained when a subsequent local ORDER vote gate is closed
+ok 74 - valid EXEC is retained when a subsequent local ORDER vote gate is closed
+  ---
+  duration_ms: 3.795355
+  type: 'test'
+  ...
+# Subtest: joint receiver snapshots mutable caller bytes before async verification
+ok 75 - joint receiver snapshots mutable caller bytes before async verification
+  ---
+  duration_ms: 7.759754
+  type: 'test'
+  ...
+# Subtest: null EXEC advances no execution state
+ok 76 - null EXEC advances no execution state
+  ---
+  duration_ms: 0.953206
+  type: 'test'
+  ...
+# Subtest: producer join deadline is not reset by repeated offers and fixes the standalone route
+ok 77 - producer join deadline is not reset by repeated offers and fixes the standalone route
+  ---
+  duration_ms: 0.693564
+  type: 'test'
+  ...
+# Subtest: execution flush remains due without orders or credit and cannot be reset
+ok 78 - execution flush remains due without orders or credit and cannot be reset
+  ---
+  duration_ms: 0.214743
+  type: 'test'
+  ...
+# Subtest: joint route consumes one envelope and is selected before custody publication
+ok 79 - joint route consumes one envelope and is selected before custody publication
+  ---
+  duration_ms: 0.193201
+  type: 'test'
+  ...
+# Subtest: a late joint witness cannot extend the configured join deadline
+ok 80 - a late joint witness cannot extend the configured join deadline
+  ---
+  duration_ms: 0.189235
+  type: 'test'
+  ...
+# Subtest: planner bounds pending work and rejects clock rollback
+ok 81 - planner bounds pending work and rejects clock rollback
+  ---
+  duration_ms: 0.151578
+  type: 'test'
+  ...
+# Subtest: retained decoding preserves canonical scalars and Fq2 order
+ok 82 - retained decoding preserves canonical scalars and Fq2 order
+  ---
+  duration_ms: 2.772164
+  type: 'test'
+  ...
+# Subtest: prepared and baseline parsers reject the same malformed boundaries
+ok 83 - prepared and baseline parsers reject the same malformed boundaries
+  ---
+  duration_ms: 2.173192
+  type: 'test'
+  ...
+# Subtest: scalar encoding is fixed-width, canonical and little-endian
+ok 84 - scalar encoding is fixed-width, canonical and little-endian
+  ---
+  duration_ms: 0.463939
+  type: 'test'
+  ...
+# Subtest: backend is explicit and unknown modes fail closed
+ok 85 - backend is explicit and unknown modes fail closed
+  ---
+  duration_ms: 0.439591
+  type: 'test'
+  ...
+# Subtest: three-term predicate equals independent four-term algebra including X=0
+ok 86 - three-term predicate equals independent four-term algebra including X=0
+  ---
+  duration_ms: 37.449819
+  type: 'test'
+  ...
+# Subtest: fixed pairing and negative G2 preparations persist, with no proof-result cache
+ok 87 - fixed pairing and negative G2 preparations persist, with no proof-result cache
+  ---
+  duration_ms: 2.658032
+  type: 'test'
+  ...
+# Subtest: key changes produce separate pairing predicates
+ok 88 - key changes produce separate pairing predicates
+  ---
+  duration_ms: 0.177267
+  type: 'test'
+  ...
+# Subtest: missing prepared-pairing API fails at initialization
+ok 89 - missing prepared-pairing API fails at initialization
+  ---
+  duration_ms: 2.735319
+  type: 'test'
+  ...
+# Subtest: raw preparation receives explicit Jacobian buffers for key and proof points
+ok 90 - raw preparation receives explicit Jacobian buffers for key and proof points
+  ---
+  duration_ms: 0.280843
+  type: 'test'
+  ...
+# Subtest: raw/high-level pairing disagreement blocks construction
+ok 91 - raw/high-level pairing disagreement blocks construction
+  ---
+  duration_ms: 0.210827
+  type: 'test'
+  ...
+# Subtest: static server serves browser modules and withholds private build files
+ok 92 - static server serves browser modules and withholds private build files
+  ---
+  duration_ms: 250.521749
+  type: 'test'
+  ...
+# Subtest: R1CS capacity includes constraints and public wires; prepared file must match curve and capacity
+ok 93 - R1CS capacity includes constraints and public wires; prepared file must match curve and capacity
+  ---
+  duration_ms: 20.816594
+  type: 'test'
+  ...
+# Subtest: UI never labels an incomplete overloaded worker result complete
+ok 94 - UI never labels an incomplete overloaded worker result complete
+  ---
+  duration_ms: 4.292203
+  type: 'test'
+  ...
+# Subtest: worker errors diagnose a missing imported file instead of blaming HTTPS
+ok 95 - worker errors diagnose a missing imported file instead of blaming HTTPS
+  ---
+  duration_ms: 6.173675
+  type: 'test'
+  ...
+# Subtest: HTML challenge response is not mistaken for a JavaScript module
+ok 96 - HTML challenge response is not mistaken for a JavaScript module
+  ---
+  duration_ms: 1.96589
+  type: 'test'
+  ...
+# Subtest: worker readiness removes its startup timeout
+ok 97 - worker readiness removes its startup timeout
+  ---
+  duration_ms: 1.204915
+  type: 'test'
+  ...
+# Subtest: blocked crypto artifacts expose an error and an exportable diagnosis
+ok 98 - blocked crypto artifacts expose an error and an exportable diagnosis
+  ---
+  duration_ms: 1.119496
+  type: 'test'
+  ...
+# Subtest: completed worker status is accepted only for a visible uninterrupted run
+ok 99 - completed worker status is accepted only for a visible uninterrupted run
+  ---
+  duration_ms: 1.808193
+  type: 'test'
+  ...
+# Subtest: abort timeout releases the UI even if the worker never responds
+ok 100 - abort timeout releases the UI even if the worker never responds
+  ---
+  duration_ms: 2.381456
+  type: 'test'
+  ...
+# Subtest: three-term selection and preparation metadata survive result export
+ok 101 - three-term selection and preparation metadata survive result export
+  ---
+  duration_ms: 1.190042
+  type: 'test'
+  ...
+# Subtest: fixed-base mode, table memory, and public scalar width survive result export
+ok 102 - fixed-base mode, table memory, and public scalar width survive result export
+  ---
+  duration_ms: 0.988599
+  type: 'test'
+  ...
+# Subtest: event-driven telemetry removes periodic heartbeat and exports the actual workload flags
+ok 103 - event-driven telemetry removes periodic heartbeat and exports the actual workload flags
+  ---
+  duration_ms: 1.047858
+  type: 'test'
+  ...
+# Subtest: native UI pins the matched workload and displays batch latency while retaining per-proof evidence
+ok 104 - native UI pins the matched workload and displays batch latency while retaining per-proof evidence
+  ---
+  duration_ms: 15.67972
+  type: 'test'
+  ...
+1..104
+# tests 104
+# suites 0
+# pass 104
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8476.861158

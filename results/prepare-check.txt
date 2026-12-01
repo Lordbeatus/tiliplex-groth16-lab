@@ -1,0 +1,4 @@
+Command: node tools/prepare.mjs
+Exit code: 2
+Real cryptographic dependencies are missing. Run npm install, then npm run prepare:lab. No fixtures were fabricated.
+Cannot find package 'snarkjs' imported from /workspace/scratch/d060f1b7c565/tiliplex_groth16_lab/tools/prepare.mjs

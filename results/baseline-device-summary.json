@@ -1,0 +1,71 @@
+{
+  "scope": "User-provided baseline exports. iPhone model supplied by user, not inferred from browser. No optimized timing yet.",
+  "runs": [
+    {
+      "device": "Windows Code/Electron",
+      "sourceFile": "tiliplex-groth16-2026-10-26T06-55-09-216Z.json",
+      "config": {
+        "targetRate": 40,
+        "durationSeconds": 120,
+        "publicInputCount": 64
+      },
+      "completion": {
+        "completed": true,
+        "invalidatedByVisibility": false,
+        "stopReason": null,
+        "error": null
+      },
+      "metrics": {
+        "meanMs": 8.224416667769352,
+        "p50Ms": 8.024999976158142,
+        "p95Ms": 9.605000019073486,
+        "p99Ms": 11.610000014305115,
+        "maxMs": 22.569999933242798,
+        "completed": 4800,
+        "offered": 4800,
+        "elapsedSeconds": 120.00062000000477,
+        "achievedRate": 39.99979333439951,
+        "backlog": 0,
+        "maxBacklog": 2,
+        "deadlineMisses": 7,
+        "verificationElapsedMs": 39477.20000529289
+      },
+      "fixtureSha256": "931478e19aa9670059ac3c694ea3500fa8e8b237bcc0f5f4a804322386d37279",
+      "bundleSha256": "344c68c8078997ef30fdc9b011d8c2b9cea9f4cf412b688f812f81b91770229e",
+      "correctnessChecksPassed": 28
+    },
+    {
+      "device": "iPhone 16e / Brave",
+      "sourceFile": "tiliplex-groth16-2026-10-26T07-12-25-408Z.json",
+      "config": {
+        "targetRate": 40,
+        "durationSeconds": 120,
+        "publicInputCount": 64
+      },
+      "completion": {
+        "completed": true,
+        "invalidatedByVisibility": false,
+        "stopReason": null,
+        "error": null
+      },
+      "metrics": {
+        "meanMs": 19.993100000000002,
+        "p50Ms": 19.879999999990105,
+        "p95Ms": 21.020000000004075,
+        "p99Ms": 23.039999999993597,
+        "maxMs": 35.36000000000058,
+        "completed": 4800,
+        "offered": 4800,
+        "elapsedSeconds": 120.00038,
+        "achievedRate": 39.99987333373444,
+        "backlog": 0,
+        "maxBacklog": 3,
+        "deadlineMisses": 254,
+        "verificationElapsedMs": 95966.88
+      },
+      "fixtureSha256": "931478e19aa9670059ac3c694ea3500fa8e8b237bcc0f5f4a804322386d37279",
+      "bundleSha256": "344c68c8078997ef30fdc9b011d8c2b9cea9f4cf412b688f812f81b91770229e",
+      "correctnessChecksPassed": 28
+    }
+  ]
+}

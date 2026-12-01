@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiliplex arithmetic capability</title><style>body{font:17px system-ui;background:#102c32;color:#e7f2ef;max-width:760px;margin:24px auto;padding:20px;line-height:1.5}button{font:inherit;padding:12px;background:#d4f6e9;border:0;border-radius:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>Arithmetic capability check</h1><p>This checks whether this browser can use the newer WebAssembly wide arithmetic instructions. It does not benchmark verification.</p><button id="run">Check browser</button><pre id="out">Ready.</pre><script type="module">
+// Optional capability probe, not a verifier or speed test. No browser flags are
+// changed. Always retain the existing verifier when unavailable or incorrect.
+const leb=n=>{const r=[];do{let b=n&127;n>>>=7;if(n)b|=128;r.push(b);}while(n);return r;};
+const section=(id,p)=>[id,...leb(p.length),...p];
+export function operationModule(name,{ordinaryControl=false}={}){
+ const opcode={add128:19,sub128:20,mul_wide_s:21,mul_wide_u:22}[name];
+ if(opcode===undefined)throw Error('Unknown wide arithmetic operation');
+ const n=opcode<21?4:2,type=[1,0x60,n,...Array(n).fill(0x7e),2,0x7e,0x7e];
+ const gets=Array.from({length:n},(_,i)=>[0x20,i]).flat();
+ const instructions=ordinaryControl?[0x20,0,0x20,1,0x7e,0x42,0]:[...gets,0xfc,opcode];
+ const body=[0,...instructions,0x0b];
+ return new Uint8Array([0,97,115,109,1,0,0,0,...section(1,type),...section(3,[1,0]),...section(7,[1,3,114,117,110,0,0]),...section(10,[1,...leb(body.length),...body])]);
+}
+const u64=n=>BigInt.asUintN(64,n),s64=n=>BigInt.asIntN(64,n),u128=n=>BigInt.asUintN(128,n);
+export async function probeWideArithmetic(){
+ const control=operationModule('mul_wide_u',{ordinaryControl:true});
+ const report={schema:'tiliplex.wide-arithmetic.capability.v1',scope:'Runtime feature detection and finite arithmetic correctness only. Not a speed or phone qualification.',ordinaryWasmControl:false,operations:{},allRequiredOperations:false};
+ if(typeof WebAssembly==='undefined'){report.error='WebAssembly unavailable';return report;}
+ try{if(!WebAssembly.validate(control))throw Error('Ordinary control module rejected');const {instance}=await WebAssembly.instantiate(control);if(u64(instance.exports.run(-1n,2n)[0])!==((1n<<64n)-2n))throw Error('Ordinary control output mismatch');report.ordinaryWasmControl=true;}catch(error){report.error=String(error);return report;}
+ const edge=[0n,1n,2n,(1n<<32n)-1n,1n<<32n,(1n<<63n)-1n,1n<<63n,(1n<<64n)-2n,(1n<<64n)-1n];
+ let state=0x123456789abcdef0n;const random=()=>{state=u64(state*6364136223846793005n+1442695040888963407n);return state;};
+ for(const name of ['add128','sub128','mul_wide_s','mul_wide_u']){
+  const bytes=operationModule(name),r={moduleBytes:bytes.length,validates:WebAssembly.validate(bytes),correct:null,checked:0};report.operations[name]=r;
+  if(!r.validates)continue;
+  try{
+   const {instance}=await WebAssembly.instantiate(bytes),run=instance.exports.run;
+   const vectors=[];
+   if(name.startsWith('mul')){for(const a of edge)for(const b of edge)vectors.push([a,b]);for(let i=0;i<128;i++)vectors.push([random(),random()]);}
+   else{for(const a of edge)for(const b of edge)vectors.push([a,b,u64(~a),u64(~b)]);for(let i=0;i<128;i++)vectors.push([random(),random(),random(),random()]);}
+   for(const v of vectors){
+    const actual=run(...v.map(s64));let expected;
+    if(name==='mul_wide_u')expected=u128(v[0]*v[1]);
+    else if(name==='mul_wide_s')expected=u128(s64(v[0])*s64(v[1]));
+    else{const a=v[0]+(v[1]<<64n),b=v[2]+(v[3]<<64n);expected=u128(name==='add128'?a+b:a-b);}
+    if(u64(actual[0])+(u64(actual[1])<<64n)!==expected)throw Error('Arithmetic output mismatch');r.checked++;
+   }r.correct=true;
+  }catch(error){r.correct=false;r.error=String(error);}
+ }
+ report.allRequiredOperations=['add128','sub128','mul_wide_u'].every(n=>report.operations[n].validates&&report.operations[n].correct);
+ return report;
+}
+
+document.querySelector('#run').onclick=async()=>{const out=document.querySelector('#out');try{const report=await probeWideArithmetic();report.environment={userAgent:navigator.userAgent,hardwareConcurrency:navigator.hardwareConcurrency};out.textContent=JSON.stringify(report,null,2);}catch(error){out.textContent=String(error);}};
+</script></html>

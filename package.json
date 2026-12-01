@@ -1,0 +1,29 @@
+{
+  "name": "tiliplex-groth16-lab",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Groth16 browser qualification and authenticated ordering-index research; not a deployed validator",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "prepare:lab": "node tools/prepare.mjs",
+    "prepare:digest": "node tools/prepare-digest.mjs",
+    "recover:fixtures": "node tools/recover-fixtures.mjs",
+    "build:verifier": "node tools/build-verifier.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs producer/*.test.mjs",
+    "check:local": "node tools/check-local.mjs",
+    "test:crypto": "node tools/crypto-check.mjs",
+    "bench:node": "node tools/node-benchmark.mjs",
+    "bench:producer": "node producer/benchmark.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.7",
+    "snarkjs": "0.7.6"
+  },
+  "devDependencies": {
+    "circom2": "0.2.22",
+    "circomlib": "2.0.5",
+    "esbuild": "0.25.10"
+  }
+}

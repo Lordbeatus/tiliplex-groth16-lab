@@ -1,0 +1,112 @@
+{
+  "schema": "tiliplex.qualification-status.v2",
+  "labVersion": "0.7.0",
+  "recordedAt": "2026-11-25T04:30:37.265702+00:00",
+  "historicalEvidence": {
+    "qualification": "results/qualification-v0.6.0.json",
+    "phoneComparison": "results/fixed-base-comparison.json",
+    "retained": true
+  },
+  "localLogic": {
+    "status": "passed",
+    "tests": 104,
+    "syntaxCheckedModules": 72,
+    "details": "results/local-checks.json",
+    "scope": "Dependency-free logic; native SHA/OpenSSL/Ed arithmetic checks; UI/Worker and scheduler doubles. No installed Groth16 or real browser."
+  },
+  "nativeTransitionCircuit": {
+    "implemented": true,
+    "boundedProfile": true,
+    "circuitId": "tiliplex.native.order-exec.v1",
+    "sourceSha256": "cf863819441a69602513e5c294fae4b0683d4ec47b97254754907f944e412c64",
+    "authors": 4,
+    "accounts": 2,
+    "orderBatchLimit": 1,
+    "execWindow": 1,
+    "pendingCapacity": 2,
+    "historyCapacity": 4,
+    "epochMode": "OPEN",
+    "authentication": "Actual constrained Ed25519 equations, canonical encodings, SHA-512 and bounded nonnative field arithmetic; no validity-bit oracle",
+    "fourAuthorConstraints": 25589575,
+    "fourAuthorWires": 25377714,
+    "requiredPower": 25,
+    "serializedConstraintsChecked": 25589575,
+    "serializedFailures": 0,
+    "compileReports": [
+      "results/native-compile-authors-1.json",
+      "results/native-compile-authors-4.json"
+    ],
+    "standaloneAndJointRelation": true,
+    "nativeGroth16ProofsGeneratedHere": false,
+    "nativeGroth16KeyGeneratedHere": false,
+    "actualProofGenerationImplemented": "tools/prepare-joint.mjs; requires existing installed snarkjs and preserved prepared lab",
+    "publishedNativeFixturesHere": false,
+    "productionCircuit": false,
+    "securityAudit": false,
+    "constraintsCovered": "Exact complete bounded ORDER census, authenticated imports, client/admission/receipt/checkpoint signatures, median/cutoff ranks, exact min-ready/credit selection and pending preservation; finalized older EXEC, failure priority/tickets/receipts/conservation; shared-position linkage; full public header digest"
+  },
+  "actualProofGate": {
+    "status": "not_run_here",
+    "reason": "Pinned npm dependency fetch returned HTTP 403; user-generated fixtures/manifest.json absent. Power-25 setup also exceeds this workspace disk capacity. No success inferred from arithmetic checks.",
+    "hostCommand": "npm run prepare:joint",
+    "requires": "Actual R1CS/WTNS checks, separate development setup/key verification, JOINT+ORDER+EXEC proofs, public-limb binding, baseline/prepared JSON/binary agreement before native activation",
+    "oldKeysAndProofsPreserved": true
+  },
+  "browserComparison": {
+    "implemented": true,
+    "nativeModesActivatedHere": false,
+    "separateChecksPerSecond": 40,
+    "jointChecksPerSecond": 20,
+    "applicationBatchesPerSecondBoth": 20,
+    "matchedBatchDeadlineMs": 50,
+    "standalonePublicProjectionsMustMatchJoint": true,
+    "proofMeanMayRemainSimilar": true,
+    "primaryMetrics": [
+      "batch validation latency",
+      "verifier elapsed ms/s"
+    ],
+    "newPhoneMeasurements": false,
+    "speedupEstablished": false,
+    "historicalControlVariationMustBeRetained": true
+  },
+  "binaryEventDriven": {
+    "implemented": true,
+    "legacyDigestPacketBytes": 496,
+    "nativePacketBytes": 1065,
+    "compressedProofs": false,
+    "productionNetworkImplemented": false,
+    "batteryOrBandwidthMeasured": false,
+    "installedCryptoGateExecutedHere": false,
+    "newPhoneMeasurements": false
+  },
+  "resourceCost": {
+    "fourAuthorPower": 25,
+    "threeParameterFilesMonomialArraysLowerBoundGiB": 54,
+    "phase2KeysAndTemporaryFilesAdditional": true,
+    "sufficientRamOrDiskBudgetQualified": false,
+    "sustainedProvingRateQualified": false,
+    "checkpointsHashValidated": true
+  },
+  "qualification": {
+    "physicalIPhoneNative": false,
+    "fullValidator": false,
+    "producerCapacity": false,
+    "millionTPS": false,
+    "completeConsensusProtocol": false
+  },
+  "remainingWork": [
+    "Run native setup/proof/reference build gate on a host with sufficient resources.",
+    "Measure matched standalone/joint phone runs with reversed order and repeated controls.",
+    "Implement scalable production state/circuit capacities and integrate real finality, custody, signing, lifecycle, recovery and network services."
+  ],
+  "nativeArithmeticAdversarial": {
+    "status": "passed",
+    "cases": 11,
+    "reports": [
+      "results/native-adversarial.json",
+      "results/native-pending-adversarial.json"
+    ],
+    "sameSemanticConstraintHashAcrossModesAndCases": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+    "scope": "Semantic cases explicitly omit authentication; actual Ed25519 wrong-message case includes it. This is not a Groth16 proof or security audit."
+  }
+}

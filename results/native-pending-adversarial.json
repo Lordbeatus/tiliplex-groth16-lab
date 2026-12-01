@@ -1,0 +1,36 @@
+{
+  "schema": "tiliplex.native-adversarial.v1",
+  "sourceSha256": "cf863819441a69602513e5c294fae4b0683d4ec47b97254754907f944e412c64",
+  "cases": [
+    {
+      "case": "valid-pending",
+      "passed": true,
+      "expected": "satisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [],
+      "elapsedMs": 68217.899714,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "pending-priority-edit",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [
+        {
+          "constraint": 4329322,
+          "label": "successor pending membership"
+        },
+        {
+          "constraint": 4329324,
+          "label": "complete pending preservation"
+        }
+      ],
+      "elapsedMs": 69634.37731299999,
+      "authenticationConstrained": false
+    }
+  ],
+  "scope": "Actual arithmetic constraints; semantic cases omit unchanged authentication jobs, bad-message case includes the real Ed25519 relation. No Groth16 proof or soundness audit."
+}

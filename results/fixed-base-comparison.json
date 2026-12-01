@@ -1,0 +1,77 @@
+{
+  "schema": "tiliplex.fixed-base-pair.v1",
+  "runs": {
+    "phone-fixed-base": {
+      "source": "results/phone-fixed-base.json",
+      "backend": "three-term-fixed",
+      "config": {
+        "backend": "three-term-fixed",
+        "targetRate": 40,
+        "durationSeconds": 300,
+        "publicInputCount": 2
+      },
+      "metrics": {
+        "meanMs": 10.457325000000118,
+        "p50Ms": 10.420000000000073,
+        "p95Ms": 11.039999999979045,
+        "p99Ms": 11.279999999998836,
+        "maxMs": 40.54000000000815,
+        "completed": 12000,
+        "offered": 12000,
+        "elapsedSeconds": 300.00233999999995,
+        "achievedRate": 39.99968800243359,
+        "backlog": 0,
+        "maxBacklog": 2,
+        "deadlineMisses": 2,
+        "verificationElapsedMs": 125487.90000000142
+      },
+      "stageProfileScope": "Separate instrumented diagnostic pass before load; stage clock overhead included; not sustained timing",
+      "stageMeans": {
+        "decodeMs": 0.007500000000050022,
+        "headerBindingMs": 0.04499999999993065,
+        "subgroupChecksMs": 1.8200000000000216,
+        "wasmEncodingMs": 0.03875000000005002,
+        "publicInputMsmMs": 0.24499999999989086,
+        "pairingMs": 8.063749999999999
+      }
+    },
+    "phone-control-repeat": {
+      "source": "results/phone-control-repeat.json",
+      "backend": "three-term",
+      "config": {
+        "backend": "three-term",
+        "targetRate": 40,
+        "durationSeconds": 300,
+        "publicInputCount": 2
+      },
+      "metrics": {
+        "meanMs": 14.023419999999883,
+        "p50Ms": 13.960000000000036,
+        "p95Ms": 15.019999999989523,
+        "p99Ms": 15.920000000012806,
+        "maxMs": 20.839999999996508,
+        "completed": 12000,
+        "offered": 12000,
+        "elapsedSeconds": 300.00201999999996,
+        "achievedRate": 39.99973066848017,
+        "backlog": 0,
+        "maxBacklog": 1,
+        "deadlineMisses": 0,
+        "verificationElapsedMs": 168281.03999999858
+      },
+      "stageProfileScope": "Separate instrumented diagnostic pass before load; stage clock overhead included; not sustained timing",
+      "stageMeans": {
+        "decodeMs": 0.016250000000013642,
+        "headerBindingMs": 0.11874999999992042,
+        "subgroupChecksMs": 1.9475000000000477,
+        "wasmEncodingMs": 0.0625,
+        "publicInputMsmMs": 3.8199999999998795,
+        "pairingMs": 8.567500000000138
+      }
+    }
+  },
+  "earlierControlMeanMs": 11.154901666666536,
+  "newControlIncreasePercent": 25.715317078098067,
+  "observedMeanReductionPercent": 25.42956710987615,
+  "scope": "Observed user-run comparisons only; no isolated causal effect, universal variability bound, CPU, battery, joint-circuit or binary result. No thermal measurement."
+}

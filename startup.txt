@@ -1,0 +1,77 @@
+Tiliplex Groth16 lab - local launcher
+=====================================
+
+All commands below run from the repository root (the folder containing
+package.json). This file records no absolute paths.
+
+First tab - install, rebuild the verifier, run the checks, serve
+----------------------------------------------------------------
+
+    if (-not (Test-Path .\node_modules)) {
+        npm ci
+        if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
+    }
+
+    if (Test-Path .\fixtures\manifest.json) {
+        npm run build:verifier
+    } else {
+        $missing = @(1,16,32,64,128 | Where-Object {
+            -not (Test-Path ".\fixtures\inputs-$($_).json")
+        })
+        if ($missing.Count -gt 0) {
+            throw "Missing proof fixtures for input counts: $($missing -join ', '). Restore your earlier successful fixtures folder."
+        }
+        npm run recover:fixtures
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Verifier build or fixture recovery failed' }
+
+    npm run test:crypto
+    if ($LASTEXITCODE -ne 0) { throw 'Crypto checks failed' }
+
+    npm run serve
+
+Second tab - HTTPS tunnel to the local server
+---------------------------------------------
+
+    cloudflared tunnel --url http://127.0.0.1:8081
+
+Open the printed https://...trycloudflare.com URL on the phone. Keep both
+tabs running; a stopped tunnel is what makes the phone report
+"Failed to fetch".
+
+Recovering fixtures from a downloaded 0.4.5 ZIP
+-----------------------------------------------
+
+Run from the repository root of the installation being repaired.
+
+    $ErrorActionPreference = 'Stop'
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+    $downloads = Join-Path $env:USERPROFILE 'Downloads'
+    $project   = (Get-Location).Path
+    $zipPath   = $null
+
+    foreach ($candidate in (Get-ChildItem -LiteralPath $downloads -File -Filter 'tiliplex_groth16_lab*.zip' | Sort-Object LastWriteTime -Descending)) {
+        $archive = [IO.Compression.ZipFile]::OpenRead($candidate.FullName)
+        $valid = $false
+        try {
+            $entry    = $archive.GetEntry('tiliplex_groth16_lab/package.json')
+            $launcher = $archive.GetEntry('tiliplex_groth16_lab/tools/recover-installed.mjs')
+            if ($entry -and $launcher) {
+                $reader = [IO.StreamReader]::new($entry.Open())
+                try {
+                    $valid = (($reader.ReadToEnd() | ConvertFrom-Json).version -eq '0.4.5')
+                } finally { $reader.Dispose() }
+            }
+        } finally { $archive.Dispose() }
+
+        if ($valid) { $zipPath = $candidate.FullName; break }
+    }
+
+    if (-not $zipPath) { throw 'Download the current 0.4.5 ZIP into Downloads first.' }
+
+    $stage = Join-Path $env:TEMP ('tiliplex_recovery_' + [guid]::NewGuid().ToString('N'))
+    Expand-Archive -LiteralPath $zipPath -DestinationPath $stage
+
+    node (Join-Path $stage 'tiliplex_groth16_lab\tools\recover-installed.mjs') $project
+    if ($LASTEXITCODE -ne 0) { throw 'Recovery stopped. Send the error above; keep the completed files.' }

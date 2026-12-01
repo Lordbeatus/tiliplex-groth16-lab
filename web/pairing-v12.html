@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiliplex combination test v12</title>
+<style>body{font:17px system-ui;background:#102c32;color:#e7f2ef;max-width:960px;margin:24px auto;padding:20px;line-height:1.5}button,input,select{font:inherit}button{padding:12px 16px;margin:8px 8px 8px 0;border:0;border-radius:6px;background:#d4f6e9;color:#102c32}button:disabled{opacity:.45}label{display:block;margin:16px 0}input[type=number]{width:5em}small{color:#bfd2ce}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px;border-bottom:1px solid #43646b}.scroll{overflow:auto}pre{white-space:pre-wrap}#verdict{font-weight:650}h1{line-height:1.15}#status{min-height:4em}</style></head><body>
+<h1>Combination test v12</h1>
+<p>Tests four configurations: final exponentiation alone, field-memory changes, their combination with normalized lines, and the complete arithmetic combination. Each is compared with its exact v10 parent. All paths keep fixed-base tables, full proof validation and the same proof rate.</p>
+<p><strong>Allow 10–12 minutes.</strong> Each candidate runs in two reversed comparison rounds. The selected candidate then gets an uninterrupted two-minute exploratory run, even if the controls fluctuate. V8 anchors check the wider session.</p>
+<p>Keep this page visible and keep the charger setting the same throughout. Export the result even if it does not pass.</p>
+<label>Charger <select id="charging"><option value="unknown">Not recorded</option><option value="unplugged">Unplugged</option><option value="plugged-in">Plugged in</option></select></label>
+<label>Battery at start (optional) <input id="battery" type="number" min="0" max="100" step="1" inputmode="numeric"> %</label>
+<label>Adaptive Power (if available) <select id="adaptive"><option value="unknown">Unknown / not available</option><option value="off">Off</option><option value="on">On</option></select></label>
+<label><input id="settings" type="checkbox"> <span id="setting-text">I am on my phone, with Low Power Mode off.</span></label>
+<button id="start">Run phone test</button><button id="stop" disabled>Stop</button><button id="save" disabled>Export result</button>
+<pre id="status" role="status" aria-live="polite">Ready.</pre><p id="verdict"></p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Reference mean</th><th>Candidate mean</th><th>Time saved</th><th>Missed deadlines</th><th>Time saved by round</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="windows"></p><p id="controls"></p>
+<p><small>Each candidate row contains four 10-second candidate blocks and four matching parent blocks. Positive time saved means faster than the paired parent. Both round results are shown; a repeated benefit requires at least 5% in each round with locally stable controls. Screens do not qualify the target; all timings, including slow intervals, remain in the export.</small></p>
+<p><small>The target requires 4,800 uninterrupted phone proofs at 40/s: overall and each 30-second mean ≤6 ms, zero missed 25 ms deadlines, and both parent and v8 controls within 5%. This measures elapsed verification on existing header-hashing fixtures, not CPU time, battery use, production throughput or phone proof creation.</small></p>
+<script type="module" src="./research-v12/app.mjs"></script></body></html>

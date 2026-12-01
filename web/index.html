@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#112e35">
+<title>Tiliplex · Groth16 verification lab</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<header class="masthead">
+<a class="wordmark" href="./index.html" aria-label="Tiliplex verification lab home"><span class="mark" aria-hidden="true">T</span>TILIPLEX <span class="lab-label">RESEARCH LAB</span></a>
+<span class="local-badge"><span aria-hidden="true"></span>Runs on this device</span>
+</header>
+<section class="intro" aria-labelledby="title">
+<div class="eyebrow">GROTH16 · BLS12-381 · BROWSER</div>
+<h1 id="title">Measure the verifier.<br><span>Keep the claims precise.</span></h1>
+<p class="lede">Run real proof checks on your browser and measure whether verification keeps pace. This test does not execute transactions or establish blockchain throughput.</p>
+</section>
+<div class="workspace">
+<section class="panel controls" aria-labelledby="run-heading">
+<div class="section-label">01 / CONFIGURE</div>
+<h2 id="run-heading">Your device, your result.</h2>
+<form id="run-form">
+<label for="device-label">Device label <span class="optional">optional</span></label>
+<input id="device-label" name="deviceLabel" type="text" maxlength="100" placeholder="e.g. iPhone 16 Pro · iOS 26" autocomplete="off">
+<label for="backend">Verifier implementation</label>
+<select id="backend" name="backend"><option value="baseline">Baseline · original snarkjs</option><option value="prepared">Prepared key · existing four-term</option><option value="three-term">Three-term prepared · existing control</option><option value="three-term-fixed" selected>Three-term + fixed-base tables · candidate</option><option value="prepared-single">Four-term · single-thread</option><option value="three-term-single">Three-term · single-thread</option></select>
+<p class="field-note">Fixed-base tables prepare reusable public-key multiples. Compare repeated runs with the same workload; the previous controls varied substantially.</p>
+<label for="wire-format">Proof packet encoding</label>
+<select id="wire-format"><option value="binary" selected>Binary · fixed-width fields</option><option value="json">JSON · control</option></select>
+<label for="scheduler">Scheduled workload delivery</label>
+<select id="scheduler"><option value="event-driven" selected>Event-driven · next-arrival timer</option><option value="polling">Polling · previous control</option></select>
+<label for="telemetry">Interface instrumentation</label>
+<select id="telemetry"><option value="event-driven" selected>Event-driven · progress messages</option><option value="diagnostic">Diagnostic · 100 ms heartbeat</option></select>
+<label for="target-rate">Requested proof checks</label>
+<select id="target-rate" name="targetRate"><option value="40">40 checks / second</option><option value="20">20 checks / second</option></select>
+<label for="duration">Measured run length</label>
+<select id="duration" name="durationSeconds"><option value="30">30 seconds · quick check</option><option value="120" selected>2 minutes · sustained check</option><option value="300">5 minutes · longer check</option></select>
+<label for="public-inputs">Public field elements per proof</label>
+<select id="public-inputs" name="publicInputCount"><option value="1">1 public input · control</option><option value="2" selected>2 public inputs · SHA-256 lab header</option><option value="16">16 public inputs</option><option value="32">32 public inputs</option><option value="64">64 public inputs</option><option value="128">128 public inputs</option></select>
+<p class="field-note">A workload sweep. These counts are not a frozen Tiliplex public-input schema.</p>
+<p class="field-note">Joint ORDER + older EXEC is awaiting its transition circuit. A 20 checks/s lab run measures that requested load only; it does not activate joint verification.</p>
+<div class="actions"><button id="start" type="submit">Run verification test <span aria-hidden="true">↗</span></button><button id="stop" class="secondary" type="button" disabled>Stop</button></div>
+</form>
+<div class="setup-note"><strong>Keep this page visible.</strong> Switching apps or hiding the tab stops and invalidates the sustained run. No result is uploaded.</div>
+</section>
+<section class="panel results" aria-labelledby="results-heading">
+<div class="results-top"><div><div class="section-label">02 / OBSERVE</div><h2 id="results-heading">Verification performance</h2></div><span id="state" class="state" data-state="idle">Ready</span></div>
+<p id="status" class="status" role="status" aria-live="polite">Choose a workload, then start. Correctness checks run before the measured workload.</p>
+<div class="progress-track" role="progressbar" aria-label="Measured run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+<div class="primary-metrics">
+<div><span class="metric-label">Achieved checks / second</span><strong id="achieved-rate">—</strong><span class="metric-foot">Completed checks ÷ measured time</span></div>
+<div><span class="metric-label">Mean verification</span><strong id="mean-ms">—</strong><span class="metric-foot">Elapsed time per proof check</span></div>
+</div>
+<div class="plot-wrap"><div class="plot-heading"><span>Live verification time</span><span id="plot-caption">Waiting for samples</span></div><svg id="plot" viewBox="0 0 600 100" role="img" aria-label="Verification elapsed time during this run"><line x1="0" y1="90" x2="600" y2="90" class="plot-axis"/><polyline id="plot-line" points="" class="plot-line"/></svg></div>
+<dl class="detail-grid">
+<div><dt>Warm p50</dt><dd id="p50-ms">—</dd></div><div><dt>Warm p95</dt><dd id="p95-ms">—</dd></div><div><dt>Warm p99</dt><dd id="p99-ms">—</dd></div><div><dt>Worst check</dt><dd id="max-ms">—</dd></div>
+<div><dt>Checks completed</dt><dd id="completed">0</dd></div><div><dt>Current backlog</dt><dd id="backlog">0</dd></div><div><dt>Peak backlog</dt><dd id="max-backlog">0</dd></div><div><dt>Measured elapsed</dt><dd id="elapsed">0 s</dd></div>
+</dl>
+<div class="budget-row"><span>Summed verifier elapsed time</span><strong id="elapsed-duty">—</strong></div>
+<p class="metric-explainer">Milliseconds of verification time per wall-clock second. This is not a CPU utilization or battery measurement.</p>
+<div class="ui-row"><span><span id="ui-lag-label">Interface timer lag, p95</span> <strong id="ui-lag">—</strong></span><span>Long tasks <strong id="long-tasks">Unavailable</strong></span></div>
+<div class="export-row"><span id="export-note">Results stay on this device.</span><button id="export" class="secondary" type="button" disabled>Export result JSON ↓</button></div>
+</section>
+</div>
+<section class="scope" aria-labelledby="scope-heading"><div><div class="section-label">03 / INTERPRET</div><h2 id="scope-heading">What this run can establish</h2></div><div class="scope-body"><p><strong>Verifier evidence.</strong> Proof correctness, verification latency, queue growth, and foreground scheduling for this device, implementation, curve and public-input workload.</p><p><strong>Further qualification.</strong> Consensus, timestamp observations, networking, storage, proof production and the complete ordering/execution circuits have separate costs. Synthetic fixture proofs do not establish Tiliplex validity or TPS.</p></div></section>
+<footer><span>Tiliplex verification lab</span><span id="environment">Checking browser features…</span></footer>
+</main>
+<script type="module" src="./app.mjs?v=binary-events-v8"></script>
+</body>
+</html>

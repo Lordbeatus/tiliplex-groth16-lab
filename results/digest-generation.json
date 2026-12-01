@@ -1,0 +1,37 @@
+{
+  "circuitId": "tiliplex.lab.header-sha256-64.v2",
+  "r1csSha256": "882a3df9a8f3ad4bf1d3528bea9903e47d4fe05f6f4ad9bfbe0dac1049f373cd",
+  "wasmSha256": "7a2cb880d6855cc70be8e599ce401aaf2f333a6718b36a2f60e33d365c9fcad4",
+  "capacity": {
+    "constraints": 63106,
+    "publicInputs": 0,
+    "publicOutputs": 2,
+    "power": 16
+  },
+  "parameters": {
+    "power": 17,
+    "sha256": "610712619b329e80dfb93aae18665e4e1caa1c53f65268cbb63f1bcd93e1bb54",
+    "cryptographicallyVerified": true
+  },
+  "fixtureSha256": "b2a251a20df6886b197ed3600a57f247b6a0d42e6061455d335f4f858b3d14ba",
+  "proofs": 16,
+  "fullProveMs": [
+    2368.475000000006,
+    2342.4621000000043,
+    2369.395900000003,
+    2358.4654000000155,
+    2326.5290000000095,
+    2502.1791000000085,
+    2491.7520000000077,
+    2329.696800000005,
+    2373.111600000004,
+    2282.746299999999,
+    2302.3723000000173,
+    2342.0831999999937,
+    2374.9611999999906,
+    2341.4930999999924,
+    2417.491799999989,
+    2295.650099999999
+  ],
+  "scope": "Fixed lab-header circuit, not producer TPS"
+}

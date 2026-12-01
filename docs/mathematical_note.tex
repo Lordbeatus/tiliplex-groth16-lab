@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Hash}{\mathsf{H}}
+\newcommand{\Prefix}{\mathsf{Prefix}}
+\begin{document}
+\textbf{Tiliplex: authenticated pending-index transitions and verifier capacity}\\
+Implementation note accompanying the Groth16 qualification lab.\\[0.7em]
+\textbf{Status.}
+The statements below concern an abstract deterministic transition and conditional resource bounds. They are not a machine-checked proof of the JavaScript program, a proof of the complete ORDER or EXEC relation, or a hardware throughput result. The sparse-index prototype and local tests implement the stated subrelation. User-supplied baseline build logs and a two-minute iPhone 16e trace now establish finite verifier evidence. Subsequent supplied five-minute traces exercise the three-term, two-field verifier. The fixed-base candidate has local independent G1 arithmetic evidence; its installed-library proof testing and phone timing are pending. Full-validator qualification remains open.\\[0.7em]
+\textbf{State.}
+Let $P$ be a finite map from distinct identifiers $x$ to pairs $(t,d)$, with timestamp $t\in\{0,\ldots,2^{64}-1\}$ and payload commitment $d\in\{0,1\}^{256}$.
+Maintain two AVL trees: $I$ stores $x\mapsto(t,d)$, and $T$ stores $(t,x)\mapsto d$ in lexicographic order. Their complete summaries are committed together with a context $c$:
+\[
+R=\Hash(\mathsf{domain}\parallel c\parallel\mathsf{summary}(I)\parallel\mathsf{summary}(T)).
+\]
+Each summary includes its hash, height, count, minimum key and maximum key. Child summaries are included in their parent's hash using fixed-width encodings and distinct tree-domain tags. Empty trees have a fixed distinguished encoding. Both trees must originate from a common valid empty initialization or a separately authenticated valid checkpoint.\\[0.7em]
+\textbf{Transition.}
+A request $Q=(c,A,u,\ell)$ fixes an ordered list $A$ of additions, strict cutoff $u$ and selection cap $\ell$. Its authorization is outside this subrelation. Reject any addition whose identifier is already pending, including duplicates within $A$. Let $P^+$ be the map after these additions. Define
+\[
+E=\operatorname{sort}_{(t,x)}\{(x,t,d)\in P^+:t<u\},\qquad
+S=\Prefix_{\min(\ell,|E|)}(E),\qquad P'=P^+\setminus S.
+\]
+Insertions and removals update both indexes together using a fixed deterministic AVL algorithm. The output is $(S,R')$. This definition establishes fairness only relative to the supplied authenticated timestamps and admitted pending set. It does not establish global arrival order, timestamp authenticity or inclusion of unadmitted transactions.\\[0.7em]
+\textbf{Witness.}
+A witness opens required predecessor nodes and replaces untouched subtrees with their authenticated summaries. The verifier reconstructs $R$, checks it against an externally accepted predecessor root, replays the specified transition, and compares the exact selected sequence and successor root. Accessing a pruned node rejects. A subtree whose authenticated minimum timestamp is at least $u$ can be skipped; traversal also stops after $\ell$ selections.
+\begin{lemma}[Binding of an opened predecessor]
+Assume collision resistance of $\Hash$ and unambiguous fixed-width encoding. A witness reconstructing an accepted predecessor root cannot change an opened record, child summary or root context except by finding a hash collision.
+\end{lemma}
+\begin{proof}
+If the outer encoded input differs while the root agrees, it gives a collision directly. Otherwise the two root summaries agree. Descend toward the first differing opened record or child summary. Its nearest common authenticated parent has the same digest but a different encoded input, giving a collision. Repeating this argument reaches every opened location. A pruned digest need not reveal its subtree; it binds the summary inherited from the previously accepted valid state. Thus the argument does not certify an arbitrary self-chosen root or assume that a supplied summary alone proves a valid AVL tree.
+\end{proof}
+\begin{lemma}[Paired-index invariant]
+Starting from the two empty indexes, every accepted transition preserves the bijection between $I$, $T$ and the pending map $P$.
+\end{lemma}
+\begin{proof}
+The statement holds for the empty map. For each addition, the identifier lookup excludes an existing key. Both trees then receive the same identifier, timestamp and payload. Ordered processing also excludes duplicates within the additions. For each deletion, the verifier checks both corresponding values and removes both records. AVL rotations preserve their in-order key--value sequence. Induction over additions and removals proves the claim, and induction over accepted transitions extends it from initialization. Binding prevents a witness from replacing only one of the predecessor indexes. This invariant concerns pending identifiers only; replay after consumption requires a separate protocol predicate.
+\end{proof}
+\begin{lemma}[Exact eligible prefix]
+For a valid pending state and supplied request, successful replay returns exactly $S$.
+\end{lemma}
+\begin{proof}
+In-order traversal of the search tree lists keys in increasing $(t,x)$ order. A skipped subtree with minimum timestamp at least $u$ contains no eligible record. Other subtrees must be opened when reached before the selection cap; pruning such a required node makes replay reject. Every encountered eligible record is appended before any larger key, until either the eligible set is exhausted or the cap is reached. Therefore no earlier eligible record can be omitted, and no later record can displace one. Comparison with the replayed selected sequence also rejects reordered, altered or additional output records. The case $\ell=0$ yields the empty prefix as defined.
+\end{proof}
+\begin{theorem}[Conditional transition soundness]
+Assume an accepted predecessor obtained through valid initialization and transitions, a caller-fixed request, collision resistance and correct implementation of the stated deterministic replay. A successful witness verification returns the defined selected prefix and the commitment to the corresponding successor state.
+\end{theorem}
+\begin{proof}
+Predecessor binding fixes all data used by replay and authenticates skipped summaries. The paired-index invariant supplies the valid map representation. Exact-prefix selection fixes $S$. Deterministic paired removals and fixed hashing then fix the successor state and its root. Substituting a different selected list or successor root fails comparison, unless the binding assumption is violated. An unavailable required witness causes rejection; this theorem establishes safety of acceptance, not producer cooperation or consensus liveness.
+\end{proof}
+\begin{theorem}[Sparse work bound]
+Let $n=|P|$, $i=|A|$ and $k=|S|$. For a valid AVL state within the implementation's explicit bounds, producer transition work, witness generation and verifier replay each use
+\[
+O\bigl((i+k+1)\log(n+i+2)\bigr)
+\]
+fixed-width node operations. The producer retains $O(n+i)$ tree state after additions; the bound does not make the state or the selected transaction data constant-sized.
+\end{theorem}
+\begin{proof}
+AVL trees have logarithmic height. Each identifier lookup, insertion or removal follows a logarithmic path with bounded work per visited level, including rebalancing. There are $O(i+k)$ such operations across both trees. Prefix traversal visits its $k$ selected records and boundary paths. Taking the union of touched predecessor paths cannot exceed the sum of their lengths. Constructing the sparse witness visits opened nodes and their boundary summaries; it stops at untouched subtrees. Replay operates on the same paths. Adding these terms yields the bound. With no changes a constant-sized pruned-root witness suffices, which is also covered by the conservative displayed bound. A SNARK circuit implementing these hash operations has further costs not established by this analysis.
+\end{proof}
+\textbf{Verifier service budget.}
+Let $b$ be the number of transactions per full batch, $\lambda$ the sustained transaction rate, and $c_O,c_E$ the average CPU-seconds needed for the ORDER and EXEC proof checks. Suppose other duties have already been deducted, leaving $\beta$ CPU-seconds per wall-clock second for these two checks. Counting required work gives the necessary condition
+\[
+\frac{\lambda}{b}(c_O+c_E)\leq\beta,
+\qquad
+\lambda\leq\frac{b\beta}{c_O+c_E}.
+\]
+This is not a sufficient queueing, latency or thermal guarantee. Bursts, pauses and service-time variability require separate bounds. Browser wall-clock timings do not supply $c_O,c_E$ without additional CPU measurement.\\[0.6em]
+At $\lambda=10^6$ transactions/s and $\beta=0.25$, the arithmetic requirements are
+\[
+\begin{array}{c|c|c|c}
+b & \text{batches/s} & \text{checks/s} & \text{mean CPU budget/check}\\\hline
+50{,}000&20&40&6.25\text{ ms}\\
+100{,}000&10&20&12.5\text{ ms}
+\end{array}
+\]
+These are requirements, not achieved measurements. For smooth arrivals at that rate, the conservative full-batch fill intervals $b/\lambda$ are 50 ms and 100 ms, before proof production, propagation and consensus. Without an admission/batching timeout and service assumptions, a partially filled batch has no corresponding finite fill guarantee.\\[0.6em]
+\textbf{Producer and network limits.}
+If one proof-production stage uses $p$ seconds of an independently usable worker per batch, $m$ such workers have an ideal aggregate ceiling $mb/p$ transactions/s. Equality leaves no slack; dependencies, witness construction, state access, memory and distribution can lower that ceiling. In particular, a serial bottleneck is not removed merely by buying more parallel workers. If a complete data holder receives $s$ bytes per transaction and has usable input bandwidth $B$, another necessary condition is $\lambda s\leq B$. A compact proof of correct execution does not remove the producer's need to obtain and process the underlying inputs.\\[0.6em]
+\textbf{Qualification boundary.}
+Matching a curve and public-input workload can qualify a verifier component before the complete application circuit exists. It cannot qualify the producer or prove that the application predicates are correctly encoded. The baseline iPhone 16e trace completed 4,800 checks in two minutes at a mean of 19.9931 ms, but missed 254 individual deadlines and exceeded the 250 ms/s elapsed-service proxy. This provides finite foreground capacity evidence, not CPU, battery or full-validator qualification. The prepared-key candidates require a successful differential build and comparable device traces. The next protocol evidence must include complete ORDER/EXEC circuits and their correspondence to the authorized state transitions, followed by integrated resource and latency measurements.
+\end{document}

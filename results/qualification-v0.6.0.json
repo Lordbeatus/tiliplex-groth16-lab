@@ -1,0 +1,201 @@
+{
+  "schema": "tiliplex.qualification-status.v1",
+  "recordedAt": "2026-11-25T03:09:45.373152+00:00",
+  "localLogic": {
+    "status": "passed",
+    "tests": 91,
+    "syntaxCheckedModules": 51,
+    "details": "results/local-checks.json",
+    "scope": "Dependency-free codec, header binding, event timer, scheduler, UI-double and joint-orchestration model checks; existing independent G1 arithmetic tests retained. No installed Groth16 pairing or real-browser execution here."
+  },
+  "producerIndex": {
+    "status": "measured",
+    "stateSizes": [
+      1000,
+      10000,
+      100000
+    ],
+    "details": "results/producer-index.json",
+    "scope": "Pending-index SHA-256 component only; not blockchain TPS or SNARK proving."
+  },
+  "dependencyInstallation": {
+    "status": "blocked",
+    "reason": "npm install --ignore-scripts --no-audit --no-fund --fetch-retries=0 --fetch-timeout=15000 returned HTTP 403 for @noble/curves.",
+    "packageLockGenerated": false
+  },
+  "cryptographicBuild": {
+    "historicalFourTerm": "user_reported_success",
+    "threeTerm": "User 0.3.1 and 0.4.6 phone exports completed real three-term verification workloads.",
+    "reason": "Pinned dependencies unavailable and generated fixture files absent locally. Upgrade uses the user's existing fixture bytes and verification keys.",
+    "userFailure": "three-term rejected algebraic equation; input=0; baseline and existing prepared modes had passed preceding edge cases",
+    "fixedBase": "User v0.5.0 phone export exercised fixed-base verification with 45 correctness and 50 differential checks passed.",
+    "binary": "Expanded host gate implemented; blocked here by absent fixtures/manifest.json and unavailable pinned dependencies. No candidate bundle published here."
+  },
+  "cryptographicCorrectness": {
+    "historicalFourTerm": "User exports report 28 correctness and 83 differential cases passed for 64 inputs.",
+    "threeTerm": "Latest digest phone export: 45 correctness and 50 differential checks passed.",
+    "requiredBeforeBundling": "All old and digest-v2 fixtures across six modes; reference agreement, key checks, pairing edges, and 14 changing-coefficient fixed-base/general MSM comparisons per fixture size.",
+    "fixedBase": "User v0.5.0 export: 45 correctness and 50 differential checks passed; 12,000 proof checks completed. This does not test the new binary path.",
+    "binary": "Not run here; upgrade invokes actual JSON/reference-versus-binary/candidate gate before building."
+  },
+  "browserExecution": {
+    "status": "user_fixed_base_and_repeat_control_received",
+    "fixedBase": "measured_on_v0.5.0",
+    "binary": "not_yet_run",
+    "eventDriven": "not_yet_run",
+    "details": "results/fixed-base-comparison.json"
+  },
+  "physicalIPhone": {
+    "device": "iPhone 16e (user-reported)",
+    "browser": "Brave",
+    "status": "v0.5.0_fixed_base_and_repeat_control_received",
+    "fullValidatorQualified": false,
+    "threeTermRunReceived": true,
+    "fixedBaseRunReceived": true
+  },
+  "fullOrderAndExecCircuits": {
+    "status": "not_implemented",
+    "reason": "Synthetic Squares fixtures are only verifier workloads. Paired pending index is one ORDER subrelation."
+  },
+  "paperIntegration": {
+    "status": "no_new_paper_revision",
+    "reason": "Implementation follows revision-18 joint-envelope contract; full transition circuits remain absent."
+  },
+  "qualification": {
+    "iphoneValidator": false,
+    "producerCapacity": false,
+    "millionTPS": false,
+    "completeConsensusProtocol": false
+  },
+  "nextEvidence": [
+    "Use the 0.6.0 upgrade-verifier tool with the existing prepared installation; it preserves keys/proofs and runs actual binary/reference crypto tests before bundling.",
+    "Compare repeated JSON/polling and binary/event-driven runs at identical 2 inputs, fixed-base backend, rate and telemetry; reverse order. Retain variation and missed deadlines.",
+    "Supply or implement the complete ORDER and EXEC transition circuits and their conjunction with exact header/digest linkage, then generate authenticated joint keys/proofs and wire actual certificate/custody/standalone/durable-recovery gates."
+  ],
+  "windowsUserReport": {
+    "npmInstall": "succeeded: 70 packages",
+    "originalPreparation": "failed at circom2 output path on Windows",
+    "patch": "compiler now receives local circuit.circom and -o . with cwd set to its output directory",
+    "patchedWindowsRetest": "succeeded per user build log",
+    "downstreamMissingManifest": "expected after failed preparation",
+    "audit": "three high severity findings reported; exact dependency paths have not been supplied; esbuild postinstall blocked"
+  },
+  "labVersion": "0.6.0",
+  "baselineBuildEvidence": {
+    "status": "user_reported_success",
+    "generatedProofs": 80,
+    "correctnessChecks": 140,
+    "inputCounts": [
+      1,
+      16,
+      32,
+      64,
+      128
+    ],
+    "source": "User PowerShell log supplied in conversation"
+  },
+  "newCandidates": {
+    "modes": [
+      "three-term-fixed"
+    ],
+    "speedupEstablished": false,
+    "dependenciesChanged": false,
+    "existingFixturesReused": true,
+    "subgroupChecksPreserved": true,
+    "pairingTerms": 3,
+    "fixedTargetPairing": true,
+    "negativeG2Preparations": true,
+    "millerLoopSchedule": "sequential public WASM API; MSM uses selected engine",
+    "realCryptoGateExecutedHere": false,
+    "pointPreparationFormat": "normalized Jacobian with explicit Z=1",
+    "initializationCrossCheckImplemented": true,
+    "binarySourceImplemented": true,
+    "eventDrivenSourceImplemented": true,
+    "jointAdapterImplemented": true,
+    "jointTransitionCircuitImplemented": false,
+    "jointActivated": false
+  },
+  "workerStartupDiagnostics": {
+    "status": "The new user control exports reached cryptographic verification; the earlier transient failure cause was not established.",
+    "version": "three-term-lab-v4",
+    "changes": [
+      "dynamic imports caught inside worker",
+      "explicit worker bootstrap acknowledgment",
+      "startup timeout and file/MIME diagnostics",
+      "module-relative worker URL",
+      "new app and worker URL versions to refresh browser cache"
+    ]
+  },
+  "pairingPatch": {
+    "version": "0.3.1",
+    "suspectedCause": "Raw preparation received affine buffers without an explicit Jacobian conversion.",
+    "changes": [
+      "Normalize to affine then encode Jacobian before each raw G1/G2 preparation.",
+      "Check raw alpha/beta pairing path against high-level curve.pairing during initialization.",
+      "Include underlying error and preparation metadata when a valid algebraic case fails.",
+      "Retain every real-crypto acceptance/rejection check."
+    ],
+    "causeConfirmedByRealCryptoRun": false
+  },
+  "twoFieldDigest": {
+    "circuitId": "tiliplex.lab.header-sha256-64.v2",
+    "sourceImplemented": true,
+    "headerBytes": 64,
+    "publicFields": 2,
+    "browserHeaderHashAndBindingImplemented": true,
+    "freshKeyGenerated": true,
+    "newProofFixturesGenerated": true,
+    "realCryptoGatePassed": null,
+    "hostV1Run": "0.4.4 compiled and finished Powers of Tau/key generation; first fullProve returned, but digest/limb comparison failed before reference verification or fixture publication.",
+    "v2Correction": "Remove the incorrect per-word bit reversal. Run three native-digest witness/constraint checks before any setup; permit verified read-only reuse of v1 pot-final.ptau, with a new v2 circuit-specific key.",
+    "v2WitnessPreflightExecutedHere": false,
+    "reason": "Completed digest-v2 phone export confirms working fixture proof verification and runtime correctness/differential checks. Full host gate report was not supplied.",
+    "oldParameterPreparationSecondsAtLeast": 1350,
+    "recovery": "0.4.6: one process, hash-validated compiled artifact reuse; if interrupted output fails hashes, one fresh-directory compile; witness preflight always rerun. Verified reuse of v1 pot-final.ptau remains mandatory.",
+    "hostV2WitnessPreflightPassed": true,
+    "hostV2WitnessPreflight": {
+      "compileSeconds": 8.2,
+      "witnessAndConstraintCheckSeconds": 4.9,
+      "passedVectors": [
+        "zero",
+        "ascending",
+        "ff"
+      ],
+      "scope": "Actual circuit witnesses and R1CS checks, not Groth16 proof acceptance"
+    },
+    "hostV2WorkflowFailure": "0.4.5 launcher invoked a redundant second compiler, which wrote R1CS/symbols then stalled before WASM completion for at least 390 seconds.",
+    "runtimeCryptoChecksPassed": true,
+    "fullHostGateReportReceived": false
+  },
+  "fixedBaseCandidate": {
+    "implemented": true,
+    "mode": "three-term-fixed",
+    "circuitKeyAndFixtureChanges": false,
+    "dependencyChanges": false,
+    "rawTableBytesForDigest": 138240,
+    "localTests": "Real BLS12-381 G1 algorithm checks; installed WASM and pairing gate pending.",
+    "hostGateExecutedHere": false,
+    "phoneRunReceived": false,
+    "speedupEstablished": false,
+    "binaryEventDrivenImplemented": false,
+    "jointOrderExecImplemented": false
+  },
+  "jointOrderExec": {
+    "adapter": "src/pipeline.mjs",
+    "canonicalBinaryHeader": true,
+    "consumerAndFallbackPlanner": "implemented; tested with explicit verifier stub",
+    "protocolCircuit": false,
+    "activated": false,
+    "blocker": "No complete ORDER or EXEC transition circuits/witness generators are present. Existing hash-only fixtures cannot certify their conjunction.",
+    "normalChecksPerSecond": null
+  },
+  "binaryEventDriven": {
+    "implemented": true,
+    "binaryDigestPacketBytes": 496,
+    "compressedProofs": false,
+    "productionNetworkImplemented": false,
+    "batteryOrBandwidthMeasured": false,
+    "installedCryptoGateExecutedHere": false,
+    "phoneMeasured": false
+  }
+}

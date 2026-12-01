@@ -1,0 +1,21 @@
+{
+  "version": 7,
+  "files": {
+    "./mcl-src/fused-verifier.mjs": "f5efdddbfde640cca8df2ad00f4b7290749670530095eed6a8aa4fd78800afc6",
+    "./mcl-src/fused-suite.mjs": "ca3da5b91fae94744a9af91f8b92b8ba17660fe745fb4384d7760d409bdfbc1f",
+    "./fused-worker.js": "418542074407e5d2e39ea07fad2dd9fdd0ff7b288fb7a87ebcff575c2952bb54",
+    "../vendor/fused/fused-bls12381.wasm": "903b726542db423035138e8e556d21ff5beba9fafef97e79f4dd20794d7481a2",
+    "../vendor/fused/fused-bls12381.json": "29b9ac95050672c304a981f2b3bd5d2d965b225c434927cd000a84d15d4278a4",
+    "./mcl-src/encoding.mjs": "496e81f9d88b520ee47735b5a5307980ce4992cd50bf5d4a790bd81bbea48625",
+    "./mcl-src/header-digest.mjs": "98823e04af3dfa89e6f0dd59adf43017bee4992062e14a29812c855b3f7479c7",
+    "./mcl-src/binary.mjs": "9baa5c2d47e60004099a75e293e4de04e951bbf44952aca075ba5cdc41d9c2cc",
+    "./mcl-src/load.mjs": "9bf3f5ce6392babba4634091cbd2560df1cf0864cbd2c7b01c6e878f85b45ff1",
+    "./mcl-src/correctness.mjs": "c7d4921cb0e9478a4bfcb67f19b7b496ee75df8a4a6f8f5fd5133f755e852ea9",
+    "./mcl-src/differential.mjs": "334284abf4522a2a2d5dd0f83d67cabd62841a43e6b47fbcc8a4a801d99032d4",
+    "./placement-worker.js": "cb870de349ce10fff7a6841e3d6d1c4d4e99a914ffc93017d77b4881ca7fae24",
+    "./mcl-src/placement-session.mjs": "6d60c1f29a262b3f425c1cca2ac6056abadc8e48859f10c324ff6be99131ca28",
+    "./mcl-src/placement-main.mjs": "8b822781722a7d7d9dbe4a933c607a39983e48c49884fae24390b371c9e87b13",
+    "./mcl-src/placement-suite.mjs": "7bd3c2a3670af0f643977b120b66429bd172eef9049bd18da68ab074da661a3b",
+    "./mcl-compare.html": "bdbf9456c288aa92fca763774a698b56adaaba76fb2034f3c62cda3810d89601"
+  }
+}

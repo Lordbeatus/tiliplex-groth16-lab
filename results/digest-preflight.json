@@ -1,0 +1,41 @@
+{
+  "circuitId": "tiliplex.lab.header-sha256-64.v2",
+  "r1csSha256": "882a3df9a8f3ad4bf1d3528bea9903e47d4fe05f6f4ad9bfbe0dac1049f373cd",
+  "wasmSha256": "7a2cb880d6855cc70be8e599ce401aaf2f333a6718b36a2f60e33d365c9fcad4",
+  "sourceSha256": "352208829170611cf549572ad15e9cc4601fb4ef60c260eae22d18889ebb9703",
+  "artifactDirectory": ".build\\digest-two-v2",
+  "capacity": {
+    "constraints": 63106,
+    "publicInputs": 0,
+    "publicOutputs": 2,
+    "power": 16
+  },
+  "vectors": [
+    {
+      "label": "zero",
+      "outputs": [
+        "326522724692461750427768532537390503835",
+        "89059515727727869117346995944635890507"
+      ],
+      "constraintsPassed": true
+    },
+    {
+      "label": "ascending",
+      "outputs": [
+        "337513446346842975514947170315505147535",
+        "207969658388207482879372444246453063944"
+      ],
+      "constraintsPassed": true
+    },
+    {
+      "label": "ff",
+      "outputs": [
+        "178656045162486086100803154498509794080",
+        "41820273517558797019556439656142852599"
+      ],
+      "constraintsPassed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Actual witness outputs and R1CS checks, before setup/proving"
+}

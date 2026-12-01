@@ -1,0 +1,501 @@
+{
+  "schema": "tiliplex.pending-index.benchmark.v1",
+  "recordedAt": "2026-10-26T05:23:23.368Z",
+  "scope": "Persistent SHA-256 AVL pending-index component only, no consensus/cryptographic proof production/transaction execution/phone measurement.",
+  "measurement": "Warm, sequential, same process, three repetitions per state/selection size; host-dependent. Seeding and audit excluded from transition timing; parse+replay included in verifier timing. No transaction signatures or network.",
+  "host": {
+    "node": "v24.22.1",
+    "os": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9
+  },
+  "rows": [
+    {
+      "pending": 1000,
+      "selectedCount": 1,
+      "repeat": 0,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 0.111818999999997,
+      "serializeMs": 0.03262900000001423,
+      "parseAndVerifyMs": 0.32327699999999027,
+      "combinedCpuMicroseconds": {
+        "user": 391,
+        "system": 101
+      },
+      "witnessBytes": 9876,
+      "witnessNodes": 41,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 1,
+      "repeat": 1,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 0.1229849999999999,
+      "serializeMs": 0.022132999999996628,
+      "parseAndVerifyMs": 0.29014799999998786,
+      "combinedCpuMicroseconds": {
+        "user": 453,
+        "system": 117
+      },
+      "witnessBytes": 9876,
+      "witnessNodes": 41,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 1,
+      "repeat": 2,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 0.08802199999999516,
+      "serializeMs": 0.019129000000020824,
+      "parseAndVerifyMs": 0.2878240000000005,
+      "combinedCpuMicroseconds": {
+        "user": 317,
+        "system": 82
+      },
+      "witnessBytes": 9876,
+      "witnessNodes": 41,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 64,
+      "repeat": 0,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 3.691773999999981,
+      "serializeMs": 0.16477900000001,
+      "parseAndVerifyMs": 6.792256000000009,
+      "combinedCpuMicroseconds": {
+        "user": 11098,
+        "system": 0
+      },
+      "witnessBytes": 123781,
+      "witnessNodes": 520,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 64,
+      "repeat": 1,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 4.401273000000003,
+      "serializeMs": 0.1588090000000193,
+      "parseAndVerifyMs": 6.098470999999989,
+      "combinedCpuMicroseconds": {
+        "user": 11444,
+        "system": 0
+      },
+      "witnessBytes": 123781,
+      "witnessNodes": 520,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 64,
+      "repeat": 2,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 4.302042999999998,
+      "serializeMs": 0.25431299999999624,
+      "parseAndVerifyMs": 6.009467000000001,
+      "combinedCpuMicroseconds": {
+        "user": 11130,
+        "system": 0
+      },
+      "witnessBytes": 123781,
+      "witnessNodes": 520,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 1000,
+      "repeat": 0,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 56.11462999999998,
+      "serializeMs": 1.594583,
+      "parseAndVerifyMs": 72.80315000000002,
+      "combinedCpuMicroseconds": {
+        "user": 125218,
+        "system": 19172
+      },
+      "witnessBytes": 569033,
+      "witnessNodes": 2000,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 1000,
+      "repeat": 1,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 62.52013199999999,
+      "serializeMs": 1.2785069999999905,
+      "parseAndVerifyMs": 66.30678,
+      "combinedCpuMicroseconds": {
+        "user": 130136,
+        "system": 11525
+      },
+      "witnessBytes": 569033,
+      "witnessNodes": 2000,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 1000,
+      "selectedCount": 1000,
+      "repeat": 2,
+      "initialBuildMs": 101.50011900000001,
+      "idHeight": 12,
+      "orderHeight": 10,
+      "producerWitnessMs": 55.41201000000001,
+      "serializeMs": 1.1717459999999846,
+      "parseAndVerifyMs": 66.50324499999999,
+      "combinedCpuMicroseconds": {
+        "user": 133522,
+        "system": 58
+      },
+      "witnessBytes": 569033,
+      "witnessNodes": 2000,
+      "fullIndexNodeCount": 2000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 1,
+      "repeat": 0,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 0.09676600000011604,
+      "serializeMs": 0.025697999999920285,
+      "parseAndVerifyMs": 0.3348849999997583,
+      "combinedCpuMicroseconds": {
+        "user": 1108,
+        "system": 0
+      },
+      "witnessBytes": 11752,
+      "witnessNodes": 49,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 1,
+      "repeat": 1,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 0.09826799999973446,
+      "serializeMs": 0.02181300000029296,
+      "parseAndVerifyMs": 0.3639979999998104,
+      "combinedCpuMicroseconds": {
+        "user": 723,
+        "system": 0
+      },
+      "witnessBytes": 11752,
+      "witnessNodes": 49,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 1,
+      "repeat": 2,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 0.09025599999995393,
+      "serializeMs": 0.02073100000006889,
+      "parseAndVerifyMs": 0.2613539999997556,
+      "combinedCpuMicroseconds": {
+        "user": 375,
+        "system": 0
+      },
+      "witnessBytes": 11752,
+      "witnessNodes": 49,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 64,
+      "repeat": 0,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 5.102741000000151,
+      "serializeMs": 0.3958059999999932,
+      "parseAndVerifyMs": 9.165383999999904,
+      "combinedCpuMicroseconds": {
+        "user": 19536,
+        "system": 0
+      },
+      "witnessBytes": 220345,
+      "witnessNodes": 946,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 64,
+      "repeat": 1,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 6.860689999999977,
+      "serializeMs": 0.6000449999996817,
+      "parseAndVerifyMs": 13.728770000000168,
+      "combinedCpuMicroseconds": {
+        "user": 21917,
+        "system": 3189
+      },
+      "witnessBytes": 220345,
+      "witnessNodes": 946,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 64,
+      "repeat": 2,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 5.603614999999991,
+      "serializeMs": 0.5619070000002466,
+      "parseAndVerifyMs": 8.927525999999943,
+      "combinedCpuMicroseconds": {
+        "user": 15108,
+        "system": 0
+      },
+      "witnessBytes": 220345,
+      "witnessNodes": 946,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 1024,
+      "repeat": 0,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 91.2921779999997,
+      "serializeMs": 4.962399000000005,
+      "parseAndVerifyMs": 124.7779660000001,
+      "combinedCpuMicroseconds": {
+        "user": 235612,
+        "system": 3312
+      },
+      "witnessBytes": 1644213,
+      "witnessNodes": 6855,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 1024,
+      "repeat": 1,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 99.42875099999992,
+      "serializeMs": 4.4869920000001,
+      "parseAndVerifyMs": 121.20847699999968,
+      "combinedCpuMicroseconds": {
+        "user": 247380,
+        "system": 0
+      },
+      "witnessBytes": 1644213,
+      "witnessNodes": 6855,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 10000,
+      "selectedCount": 1024,
+      "repeat": 2,
+      "initialBuildMs": 1228.976791,
+      "idHeight": 16,
+      "orderHeight": 14,
+      "producerWitnessMs": 91.45060700000022,
+      "serializeMs": 4.426562000000104,
+      "parseAndVerifyMs": 116.79485399999976,
+      "combinedCpuMicroseconds": {
+        "user": 227475,
+        "system": 0
+      },
+      "witnessBytes": 1644213,
+      "witnessNodes": 6855,
+      "fullIndexNodeCount": 20000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 1,
+      "repeat": 0,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 0.12951600000087637,
+      "serializeMs": 0.031797999999980675,
+      "parseAndVerifyMs": 0.40668299999742885,
+      "combinedCpuMicroseconds": {
+        "user": 599,
+        "system": 0
+      },
+      "witnessBytes": 15794,
+      "witnessNodes": 66,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 1,
+      "repeat": 1,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 0.11301000000094064,
+      "serializeMs": 0.027771999997639796,
+      "parseAndVerifyMs": 0.34673300000213203,
+      "combinedCpuMicroseconds": {
+        "user": 502,
+        "system": 0
+      },
+      "witnessBytes": 15794,
+      "witnessNodes": 66,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 1,
+      "repeat": 2,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 0.11515399999916553,
+      "serializeMs": 0.024537000001146225,
+      "parseAndVerifyMs": 0.36161400000128197,
+      "combinedCpuMicroseconds": {
+        "user": 503,
+        "system": 0
+      },
+      "witnessBytes": 15794,
+      "witnessNodes": 66,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 64,
+      "repeat": 0,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 7.615186999999423,
+      "serializeMs": 0.8352989999984857,
+      "parseAndVerifyMs": 18.097114000000147,
+      "combinedCpuMicroseconds": {
+        "user": 32503,
+        "system": 0
+      },
+      "witnessBytes": 319072,
+      "witnessNodes": 1380,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 64,
+      "repeat": 1,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 8.047728999998071,
+      "serializeMs": 0.748728000002302,
+      "parseAndVerifyMs": 12.655632999998488,
+      "combinedCpuMicroseconds": {
+        "user": 21439,
+        "system": 25
+      },
+      "witnessBytes": 319072,
+      "witnessNodes": 1380,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 64,
+      "repeat": 2,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 7.724411999999575,
+      "serializeMs": 0.897132000001875,
+      "parseAndVerifyMs": 11.85138200000074,
+      "combinedCpuMicroseconds": {
+        "user": 20484,
+        "system": 0
+      },
+      "witnessBytes": 319072,
+      "witnessNodes": 1380,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 1024,
+      "repeat": 0,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 133.07057700000223,
+      "serializeMs": 18.38652000000002,
+      "parseAndVerifyMs": 204.94818799999848,
+      "combinedCpuMicroseconds": {
+        "user": 380270,
+        "system": 16728
+      },
+      "witnessBytes": 3131739,
+      "witnessNodes": 13440,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 1024,
+      "repeat": 1,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 143.2303350000002,
+      "serializeMs": 11.248451999999816,
+      "parseAndVerifyMs": 193.74365000000034,
+      "combinedCpuMicroseconds": {
+        "user": 380585,
+        "system": 12310
+      },
+      "witnessBytes": 3131739,
+      "witnessNodes": 13440,
+      "fullIndexNodeCount": 200000
+    },
+    {
+      "pending": 100000,
+      "selectedCount": 1024,
+      "repeat": 2,
+      "initialBuildMs": 15359.410508,
+      "idHeight": 20,
+      "orderHeight": 17,
+      "producerWitnessMs": 144.5069489999987,
+      "serializeMs": 11.274203000000853,
+      "parseAndVerifyMs": 183.80644699999903,
+      "combinedCpuMicroseconds": {
+        "user": 381737,
+        "system": 3766
+      },
+      "witnessBytes": 3131739,
+      "witnessNodes": 13440,
+      "fullIndexNodeCount": 200000
+    }
+  ]
+}

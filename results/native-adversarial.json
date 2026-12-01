@@ -1,0 +1,239 @@
+{
+  "schema": "tiliplex.native-adversarial.v1",
+  "sourceSha256": "cf863819441a69602513e5c294fae4b0683d4ec47b97254754907f944e412c64",
+  "cases": [
+    {
+      "case": "valid",
+      "passed": true,
+      "expected": "satisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [],
+      "elapsedMs": 66507.51864499999,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "standalone-order",
+      "passed": true,
+      "expected": "satisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [],
+      "elapsedMs": 69468.349139,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "standalone-exec",
+      "passed": true,
+      "expected": "satisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [],
+      "elapsedMs": 66429.861613,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "balance-forgery",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [
+        {
+          "constraint": 4728018,
+          "label": "exact native account update"
+        },
+        {
+          "constraint": 4728029,
+          "label": "exact native account update"
+        },
+        {
+          "constraint": 4990090,
+          "label": "shared execution root at identical position"
+        },
+        {
+          "constraint": 4990091,
+          "label": "shared execution root at identical position"
+        }
+      ],
+      "elapsedMs": 67985.875121,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "order-omission",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [
+        {
+          "constraint": 4329174,
+          "label": "native transition"
+        },
+        {
+          "constraint": 4335547,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335548,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335549,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335550,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 6549147,
+          "label": "complete public statement digest limb 0"
+        },
+        {
+          "constraint": 6549148,
+          "label": "complete public statement digest limb 1"
+        }
+      ],
+      "elapsedMs": 65845.677761,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "median-hint",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [
+        {
+          "constraint": 3770767,
+          "label": "lower weighted median inclusive rank"
+        }
+      ],
+      "elapsedMs": 67959.35840499999,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "cutoff-hint",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [
+        {
+          "constraint": 4323855,
+          "label": "no larger quorum cutoff"
+        },
+        {
+          "constraint": 4329174,
+          "label": "native transition"
+        },
+        {
+          "constraint": 4329326,
+          "label": "complete pending preservation"
+        },
+        {
+          "constraint": 4335547,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335548,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335549,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335550,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 6549147,
+          "label": "complete public statement digest limb 0"
+        }
+      ],
+      "elapsedMs": 68618.464412,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "selection-hint",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 6549149,
+      "constraintSha256": "1705cabdafcd5e361473f0ecff97173d73f96740b69572658fbe9ff0e790ea3c",
+      "failed": [
+        {
+          "constraint": 4324133,
+          "label": "exact output length"
+        },
+        {
+          "constraint": 4329326,
+          "label": "complete pending preservation"
+        },
+        {
+          "constraint": 4335547,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335548,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335549,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 4335550,
+          "label": "exact ordered append"
+        },
+        {
+          "constraint": 6549147,
+          "label": "complete public statement digest limb 0"
+        },
+        {
+          "constraint": 6549148,
+          "label": "complete public statement digest limb 1"
+        }
+      ],
+      "elapsedMs": 70127.199087,
+      "authenticationConstrained": false
+    },
+    {
+      "case": "signature-message",
+      "passed": true,
+      "expected": "unsatisfied",
+      "constraints": 918723,
+      "constraintSha256": "371e8073e2c377cf9970234ebb01ff4a487075ef8b2931ad9ec8904b01a777d0",
+      "failed": [
+        {
+          "constraint": 916235,
+          "label": "Ed25519 signature X"
+        },
+        {
+          "constraint": 916236,
+          "label": "Ed25519 signature X"
+        },
+        {
+          "constraint": 916237,
+          "label": "Ed25519 signature X"
+        },
+        {
+          "constraint": 918720,
+          "label": "Ed25519 signature Y"
+        },
+        {
+          "constraint": 918721,
+          "label": "Ed25519 signature Y"
+        },
+        {
+          "constraint": 918722,
+          "label": "Ed25519 signature Y"
+        }
+      ],
+      "elapsedMs": 8326.302028,
+      "authenticationConstrained": true
+    }
+  ],
+  "scope": "Actual arithmetic constraints; semantic cases omit unchanged authentication jobs, bad-message case includes the real Ed25519 relation. No Groth16 proof or soundness audit."
+}

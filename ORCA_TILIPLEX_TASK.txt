@@ -1,0 +1,20 @@
+﻿TILIPLEX — FIRST ORCA TASK
+
+Goal: Restore a reproducible iPhone Groth16 lab run. Do not claim this lab is a complete Tiliplex validator.
+
+Before changing anything:
+1. Inventory fixtures/manifest.json and all five inputs-1, inputs-16, inputs-32, inputs-64, and inputs-128 JSON files.
+2. Preserve fixtures, vendor, node_modules, package-lock.json, and any exported phone results.
+3. Do not run prepare:lab unless the old proof fixtures are unavailable and the Circom stall has been diagnosed.
+
+Investigate the last failure:
+The iPhone reported a worker startup/runtime error. Diagnostic HEAD requests for the worker, source modules, verifier bundle, and manifest all said "Failed to fetch; no response." Establish whether direct GET requests work locally and through the CURRENT HTTPS tunnel hostname. Distinguish a dead or stale tunnel, missing files, wrong response types, and an actual module-worker failure. Do not infer the cause from the HEAD diagnostics alone.
+
+Deliver:
+- A minimal fix for the cause you reproduce.
+- A regression check for that cause.
+- Exact commands and results for local crypto checks and direct file requests.
+- Exact steps for repeating the test on the iPhone.
+- A short statement of what the result proves and what remains untested.
+
+After this milestone, propose separately scoped implementation tasks against the revision-18 whitepaper: a faithful ORDER transition, adversarial tests of its acceptance rules, EXEC integration, and independent review. Treat the existing Squares proofs as synthetic verifier workloads, not production ORDER/EXEC proofs. Do not invent TPS, latency, security, or iPhone qualification results.
